@@ -876,8 +876,9 @@
 <div class="wrap tabpane" id="tab-bio">
   <button class="print-btn" onclick="document.body.classList.add('printing-bio');window.addEventListener('afterprint',function(){document.body.classList.remove('printing-bio')},{once:true});window.print()">🖨️ Imprimir esta aba</button>
   <div class="lead">
-    <h3>⚖️ Evolução corporal — set/2025 a set/2026 (8 medições)</h3>
+    <h3>⚖️ Evolução corporal — set/2025 a dez/2026 (9 medições)</h3>
     <ul>
+      <li><span class="tag t-warn">01/12/2026 (70 dias)</span><div>Peso <b>90,5 → 86,5 kg (−4,0 kg)</b>, gordura corporal <b>20,9% → 19,8%</b>, massa de gordura <b>18,9 → 17,1 kg (−1,8 kg)</b>, visceral 8 → 7. Mas a <b>massa muscular esquelética caiu 1,5 kg (41,6 → 40,1)</b> — dos 4,0 kg perdidos, ~45% foi gordura e ~55% massa magra (inclui água). Ver análise abaixo.</div></li>
       <li><span class="tag t-good">RECOMPOSIÇÃO</span><div>De 13/08 a <b>22/09/2026</b> (40 dias): peso praticamente estável (90,2 → 90,5 kg), mas <b>-0,5 kg de gordura</b> (21,5% → 20,9%) com <b>massa muscular subindo</b> (41,4 → 41,6 kg) — o peso parado esconde troca de gordura por músculo, o cenário mais saudável possível num platô de peso.</div></li>
       <li><span class="tag t-good">RECUPERAÇÃO (contexto)</span><div>De 26/07 a 13/08/2026 (18 dias): <b>-3,0 kg</b> (93,2 → 90,2 kg), sendo <b>-2,5 kg de gordura</b>, visceral de 10 → 8. Esse ritmo mais acelerado agora desacelerou, mas a composição continua melhorando.</div></li>
       <li><span class="tag t-good">MÚSCULO</span><div><b>Massa muscular preservada e crescendo em toda a série</b> (41,3–41,6 kg). Do pico de gordura em julho até agora, o ganho e a perda de peso pouparam a massa magra — ótimo sinal.</div></li>
@@ -885,19 +886,20 @@
     </ul>
   </div>
 
-  <h2><span class="dot"></span>Onde você está hoje (22/09/2026)</h2>
+  <h2><span class="dot"></span>Onde você está hoje (01/12/2026)</h2>
   <div class="kpi">
-    <div class="kbox"><div class="kl">Peso</div><div class="kv">90,5 kg</div><div class="kd flat">▬ +0,3 kg vs 13/08</div><div class="goal">Meta: 85 kg</div></div>
-    <div class="kbox"><div class="kl">Gordura corporal</div><div class="kv">20,9%</div><div class="kd down">▼ 0,6 pts vs 13/08</div><div class="goal">Meta: 18%</div></div>
-    <div class="kbox"><div class="kl">Massa de gordura</div><div class="kv">18,9 kg</div><div class="kd down">▼ 0,5 kg vs 13/08</div><div class="goal">Meta: 15 kg</div></div>
-    <div class="kbox"><div class="kl">Massa muscular</div><div class="kv">41,6 kg</div><div class="kd up">▲ 0,2 kg vs 13/08</div><div class="goal">Meta: 44 kg</div></div>
-    <div class="kbox"><div class="kl">Massa magra</div><div class="kv">71,6 kg</div><div class="kd up">▲ 0,8 kg vs 13/08</div><div class="goal">Meta: 70 kg</div></div>
-    <div class="kbox"><div class="kl">Água corporal</div><div class="kv">57,9%</div><div class="kd up">▲ 0,5 pts vs 13/08</div><div class="goal">Meta: 60%</div></div>
-    <div class="kbox"><div class="kl">Gordura visceral</div><div class="kv">8</div><div class="kd flat">▬ estável vs 13/08</div><div class="goal">Meta: 8 ✓</div></div>
-    <div class="kbox"><div class="kl">IMC</div><div class="kv">29,6</div><div class="kd flat">▬ +0,1 vs 13/08</div><div class="goal">Meta: 25</div></div>
-    <div class="kbox"><div class="kl">Pontuação InBody</div><div class="kv">87</div><div class="kd up">▲ 1 vs 13/08</div><div class="goal">Meta: 90+</div></div>
-    <div class="kbox"><div class="kl">TMB</div><div class="kv">1.915</div><div class="kd flat">▬ estável</div><div class="goal">Meta: 1.900 ✓</div></div>
+    <div class="kbox"><div class="kl">Peso</div><div class="kv">86,5 kg</div><div class="kd down">▼ 4,0 kg vs 22/09</div><div class="goal">Meta: 85 kg</div></div>
+    <div class="kbox"><div class="kl">Gordura corporal</div><div class="kv">19,8%</div><div class="kd down">▼ 1,1 pts vs 22/09</div><div class="goal">Meta: 18%</div></div>
+    <div class="kbox"><div class="kl">Massa de gordura</div><div class="kv">17,1 kg</div><div class="kd down">▼ 1,8 kg vs 22/09</div><div class="goal">Meta: 15 kg</div></div>
+    <div class="kbox"><div class="kl">Massa muscular</div><div class="kv">40,1 kg</div><div class="kd flat" style="color:var(--warn)">▼ 1,5 kg vs 22/09</div><div class="goal">Meta: 44 kg</div></div>
+    <div class="kbox"><div class="kl">Massa magra*</div><div class="kv">69,4 kg</div><div class="kd flat" style="color:var(--warn)">▼ 2,2 kg vs 22/09</div><div class="goal">Meta: 70 kg</div></div>
+    <div class="kbox"><div class="kl">Água corporal*</div><div class="kv">58,7%</div><div class="kd up">▲ 0,8 pts vs 22/09</div><div class="goal">Meta: 60%</div></div>
+    <div class="kbox"><div class="kl">Gordura visceral</div><div class="kv">7</div><div class="kd down">▼ 1 vs 22/09</div><div class="goal">Meta: 8 ✓</div></div>
+    <div class="kbox"><div class="kl">IMC</div><div class="kv">28,2</div><div class="kd down">▼ 1,4 vs 22/09</div><div class="goal">Meta: 25</div></div>
+    <div class="kbox"><div class="kl">Pontuação InBody</div><div class="kv">87</div><div class="kd flat">▬ estável vs 22/09</div><div class="goal">Meta: 90+</div></div>
+    <div class="kbox"><div class="kl">TMB</div><div class="kv">1.868</div><div class="kd flat">▼ 47 kcal vs 22/09</div><div class="goal">Faixa normal 1.799–2.116 ✓</div></div>
   </div>
+  <p style="color:var(--muted);font-size:11.5px;margin:6px 0 0;line-height:1.6">*Massa magra (peso − massa de gordura) e água corporal em % (água total ÷ peso) foram calculadas aqui a partir do relatório; o InBody 120 não imprime esses dois valores diretamente. Medição: 01/12/2026 14:08, altura 175 cm, 36 anos.</p>
 
   <h2><span class="dot"></span>Evolução no tempo</h2>
   <div class="grid">
@@ -912,8 +914,38 @@
   <h2><span class="dot"></span>Massa muscular segmentar (kg)</h2>
   <div class="tablewrap"><table id="segtable"></table></div>
 
-  <div class="disc" style="background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3);color:#bbf7d0">
-    ✅ <b>Recomposição corporal em andamento:</b> de 13/08 a 22/09/2026 (40 dias) o peso ficou praticamente parado (90,2 → 90,5 kg), mas você perdeu <b>0,5 kg de gordura</b> (21,5% → 20,9%) e ganhou <b>0,2 kg de músculo</b> (41,4 → 41,6 kg) — massa magra subiu 0,8 kg no total. Visceral estável em 8 (na meta). Pontuação InBody subiu de 86 para 87. O ritmo desacelerou frente ao pico de agosto, mas a composição corporal continua melhorando — seguir o plano rumo à meta de ~83 kg e gordura abaixo de 18%.
+  <h2><span class="dot"></span>Detalhe da medição de 01/12/2026 (InBody 120)</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Parâmetro</th><th>Valor</th><th>Faixa normal</th><th>Situação</th></tr>
+    <tr><td>Água corporal total</td><td>50,8 L</td><td>37,9–46,3</td><td>acima</td></tr>
+    <tr><td>Proteína</td><td>14,0 kg</td><td>10,2–12,4</td><td>acima</td></tr>
+    <tr><td>Minerais</td><td>4,59 kg</td><td>3,50–4,28</td><td>acima</td></tr>
+    <tr><td>Massa de gordura</td><td>17,1 kg</td><td>8,1–16,2</td><td>acima</td></tr>
+    <tr><td>Peso</td><td>86,5 kg</td><td>57,3–77,5</td><td>acima</td></tr>
+    <tr><td>Relação cintura-quadril</td><td>0,99</td><td>0,80–0,90</td><td>acima</td></tr>
+    <tr><td>Gordura visceral</td><td>7</td><td>1–9</td><td>normal</td></tr>
+    <tr><td>Taxa metabólica basal</td><td>1.868 kcal</td><td>1.799–2.116</td><td>normal</td></tr>
+    <tr><td>Grau de obesidade</td><td>128%</td><td>90–110</td><td>acima</td></tr>
+    <tr><td>Controle (InBody)</td><td colspan="3">peso ideal 81,6 kg · controle de peso −4,9 kg · controle de gordura −4,9 kg · controle muscular 0,0 kg</td></tr>
+  </table></div>
+
+  <h2><span class="dot"></span>Análise segmentar — 01/12/2026</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Região</th><th>Massa magra</th><th>% do ideal</th><th>Avaliação</th><th>Gordura</th><th>% do ideal</th><th>Avaliação</th></tr>
+    <tr><td>Braço esquerdo</td><td>4,41 kg</td><td>133,8%</td><td>acima</td><td>0,8 kg</td><td>123,7%</td><td>normal</td></tr>
+    <tr><td>Braço direito</td><td>4,31 kg</td><td>133,2%</td><td>acima</td><td>0,8 kg</td><td>126,2%</td><td>normal</td></tr>
+    <tr><td>Tronco</td><td>32,3 kg</td><td>118,9%</td><td>acima</td><td>10,1 kg</td><td>237,2%</td><td>acima</td></tr>
+    <tr><td>Perna esquerda</td><td>9,51 kg</td><td>95,1%</td><td>normal</td><td>2,1 kg</td><td>118,8%</td><td>normal</td></tr>
+    <tr><td>Perna direita</td><td>9,61 kg</td><td>97,0%</td><td>normal</td><td>2,1 kg</td><td>120,7%</td><td>normal</td></tr>
+  </table></div>
+  <p style="color:var(--muted);font-size:11.5px;margin:6px 0 0;line-height:1.6">A gordura segmentar é estimada pelo aparelho.</p>
+
+  <div class="disc" style="background:rgba(250,204,21,.08);border-color:rgba(250,204,21,.3);color:#fde68a">
+    ⚠️ <b>01/12/2026 — leitura da medição:</b> em 70 dias o peso caiu 4,0 kg, mas só <b>1,8 kg (~45%) foi gordura</b>; <b>2,2 kg (~55%) foi massa magra</b>, incluindo <b>−1,5 kg de músculo esquelético</b> (41,6 → 40,1). Para o objetivo de perder gordura, essa proporção é pior que a de 13/08–22/09 (gordura caindo com músculo estável). Possíveis contribuintes: déficit calórico, o período da cirurgia de 16/11 e a hidratação do dia (a bioimpedância varia com água, comida e exercício; a medição foi às 14:08, após corrida de manhã). Uma única medição não fecha o diagnóstico — vale <b>repetir em 2–4 semanas nas mesmas condições</b> e manter proteína alta e musculação na rotina. Outros pontos: a gordura está concentrada no <b>tronco</b> (10,1 kg, 237% do ideal; relação cintura-quadril 0,99 acima de 0,80–0,90), embora a <b>gordura visceral esteja em 7</b>, dentro da faixa (1–9); e as <b>pernas</b> (95–97%) estão menos desenvolvidas que braços e tronco.
+  </div>
+
+    <div class="disc" style="background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3);color:#bbf7d0">
+    📌 <b>Histórico (13/08–22/09) — recomposição corporal:</b> de 13/08 a 22/09/2026 (40 dias) o peso ficou praticamente parado (90,2 → 90,5 kg), mas você perdeu <b>0,5 kg de gordura</b> (21,5% → 20,9%) e ganhou <b>0,2 kg de músculo</b> (41,4 → 41,6 kg) — massa magra subiu 0,8 kg no total. Visceral estável em 8 (na meta). Pontuação InBody subiu de 86 para 87. O ritmo desacelerou frente ao pico de agosto, mas a composição corporal continua melhorando — seguir o plano rumo à meta de ~83 kg e gordura abaixo de 18%.
   </div>
 </div>
 
@@ -932,7 +964,7 @@
   <div class="lead">
     <h3>🍽️ Dieta — protocolo recomposição corporal (jul/2026)</h3>
     <ul>
-      <li><span class="tag t-warn">CÁLCULO (recalibrado pela rotina real)</span><div>TMB InBody: <b>1.900 kcal</b> (medido, peso 90,5) + NEAT <b>~290 kcal</b> + exercício médio real dos últimos 10 dias de diário (28/09-07/10, estimativa ajustada) <b>~462 kcal/dia</b> → <b>TDEE recalibrado ~2.650-2.740 kcal</b> (faixa entre estimativa ajustada e valor bruto do relógio). Cardápio ajustado para <b>~2.000 kcal</b> — déficit real <b>~700 kcal/dia (~0,64 kg gordura/semana)</b>, dentro da faixa recomendada de ~0,5-1%/semana.</div></li>
+      <li><span class="tag t-warn">CÁLCULO (recalibrado pela rotina real)</span><div>TMB InBody: <b>1.900 kcal</b> (medido em 22/09, peso 90,5; em 01/12: <b>1.868 kcal</b>, peso 86,5) + NEAT <b>~290 kcal</b> + exercício médio real dos últimos 10 dias de diário (28/09-07/10, estimativa ajustada) <b>~462 kcal/dia</b> → <b>TDEE recalibrado ~2.650-2.740 kcal</b> (faixa entre estimativa ajustada e valor bruto do relógio). Cardápio ajustado para <b>~2.000 kcal</b> — déficit real <b>~700 kcal/dia (~0,64 kg gordura/semana)</b>, dentro da faixa recomendada de ~0,5-1%/semana.</div></li>
       <li><span class="tag t-good">MACROS (TACO)</span><div>Recalculado pela <b>Tabela TACO/UNICAMP</b>: Proteína <b>~188 g</b> (2,1 g/kg) · Carboidrato <b>~156 g</b> · Gordura <b>~69 g</b>. Sem azeite (removido do cardápio) e com frutas acrescentadas (banana no café, maçã à noite) pra cobrir a lacuna de fibra identificada.</div></li>
       <li><span class="tag t-good">TREINO</span><div>Corrida da manhã continua em <b>jejum</b>. Musculação (geralmente no almoço) já tem refeição com carboidrato antes — o almoço funciona como pré-treino, resolvendo a fraqueza relatada em sessões de força feitas sem comer nada desde a corrida.</div></li>
       <li><span class="tag t-bad">REFLUXO</span><div>Jantar com pelo menos <b>2-3h antes de deitar</b>, porções moderadas. Chocolate limitado a <b>1x/dia</b> (gatilho clássico de refluxo) — evitar no jantar, mais perto de deitar.</div></li>
@@ -3117,8 +3149,8 @@ rows.forEach(r=>{
 });
 tbl.innerHTML=head+body;
 // ===== Bioimpedância =====
-const bL=['08/09','01/10','31/10','16/11','04/12','26/07','13/08','22/09'];
-const bio={peso:[87.8,84.1,82.0,82.1,81.8,93.2,90.2,90.5],gc:[18.8,16.7,15.2,15.0,12.9,23.5,21.5,20.9],mm:[41.3,40.6,40.2,40.6,41.5,41.4,41.4,41.6],visc:[7,6,5,5,4,10,8,8],agua:[59.6,61.0,62.1,62.2,63.8,56.0,57.4,57.9],idade:[null,null,null,null,null,null,null,null]};
+const bL=['08/09','01/10','31/10','16/11','04/12','26/07','13/08','22/09','01/12'];
+const bio={peso:[87.8,84.1,82.0,82.1,81.8,93.2,90.2,90.5,86.5],gc:[18.8,16.7,15.2,15.0,12.9,23.5,21.5,20.9,19.8],mm:[41.3,40.6,40.2,40.6,41.5,41.4,41.4,41.6,40.1],visc:[7,6,5,5,4,10,8,8,7],agua:[59.6,61.0,62.1,62.2,63.8,56.0,57.4,57.9,58.7],idade:[null,null,null,null,null,null,null,null,null]};
 function bchart(id,arr,color){
   if(typeof Chart==='undefined')return;
   try{
@@ -3130,7 +3162,7 @@ function bchart(id,arr,color){
 }
 bchart('bch0',bio.peso,'#22c55e');bchart('bch1',bio.gc,'#22c55e');bchart('bch2',bio.mm,'#38bdf8');
 bchart('bch3',bio.visc,'#22c55e');bchart('bch4',bio.agua,'#38bdf8');bchart('bch5',bio.idade,'#22c55e');
-const seg=[['Braço direito',[4.57,4.36,4.35,4.37,4.50,4.56,4.55,4.61],4.7],['Braço esquerdo',[4.65,4.48,4.42,4.50,4.58,4.70,4.48,4.61],4.7],['Perna direita',[9.66,9.66,9.69,9.67,9.77,9.69,9.71,9.81],10.2],['Perna esquerda',[9.57,9.51,9.50,9.50,9.68,9.55,9.62,9.71],10.2],['Tronco',[33.71,32.69,32.43,32.74,33.29,34.05,33.53,33.6],34.0]];
+const seg=[['Braço direito',[4.57,4.36,4.35,4.37,4.50,4.56,4.55,4.61,4.31],4.7],['Braço esquerdo',[4.65,4.48,4.42,4.50,4.58,4.70,4.48,4.61,4.41],4.7],['Perna direita',[9.66,9.66,9.69,9.67,9.77,9.69,9.71,9.81,9.61],10.2],['Perna esquerda',[9.57,9.51,9.50,9.50,9.68,9.55,9.62,9.71,9.51],10.2],['Tronco',[33.71,32.69,32.43,32.74,33.29,34.05,33.53,33.6,32.3],34.0]];
 const segT=document.getElementById('segtable');
 if(segT){let hh='<tr><th>Região</th>'+bL.map(l=>`<th>${l}</th>`).join('')+'<th>Meta</th></tr>';let bb='';
   seg.forEach(r=>{const cells=r[1].map(v=>`<td>${String(v).replace('.',',')}</td>`).join('');bb+=`<tr><td>${r[0]}</td>${cells}<td style="color:#64748b">${String(r[2]).replace('.',',')}</td></tr>`;});
@@ -3198,7 +3230,7 @@ function exportarContexto(){
   seg.forEach(s=>{
     md+=`| ${s[0]} | `+s[1].map(v=>String(v).replace('.',',')).join(' | ')+` | ${String(s[2]).replace('.',',')} |\n`;
   });
-  md+='\n### KPIs atuais (13/08/2026 vs 26/07/2026)\n\n';
+  md+='\n### KPIs atuais (01/12/2026 vs 22/09/2026)\n\n';
   document.querySelectorAll('#tab-bio .kbox').forEach(k=>{
     const label=k.querySelector('.kl')?.textContent?.trim();
     const value=k.querySelector('.kv')?.textContent?.trim();
@@ -3206,7 +3238,7 @@ function exportarContexto(){
     const goal=k.querySelector('.goal')?.textContent?.trim();
     if(label&&value) md+=`- **${label}:** ${value} (${delta}) — ${goal}\n`;
   });
-  md+='\n**TMB InBody:** 1.900 kcal · **IMC:** 29,5\n\n---\n\n';
+  md+='\n**TMB InBody:** 1.868 kcal · **IMC:** 28,2\n\n---\n\n';
 
   // === DIETA ===
   md+='## Dieta — Protocolo Recomposição Corporal (jul/2026)\n\n';
