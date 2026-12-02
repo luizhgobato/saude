@@ -534,6 +534,7 @@
 
 <div class="tabs">
   <div class="tab active" data-tab="dieta">🍽️ Dieta</div>
+  <div class="tab" data-tab="balanco">🔥 Balanço do dia</div>
   <div class="tab" data-tab="treino">🏋️ Treino</div>
   <div class="tab" data-tab="sangue">🩸 Exames de Sangue</div>
   <div class="tab" data-tab="gene">🧬 Exame Genético</div>
@@ -1358,6 +1359,17 @@
     <div class="disc">⚠️ Alimentada automaticamente a partir do bot de WhatsApp (projeto em teste, C:\bot-saude). Não substitui acompanhamento nutricional.</div>
   </div>
 
+</div>
+
+<!-- ===================== ABA BALANÇO DO DIA ===================== -->
+<div class="wrap tabpane" id="tab-balanco">
+  <h2><span class="dot"></span>Balanço do dia — comi × gastei</h2>
+  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 12px">Junta automaticamente o <b>Diário Alimentar</b> (aba Dieta) e os <b>cards de treino</b> (Treino › Treino Alternativo). Nada é digitado aqui: cada registro novo nos dois diários aparece sozinho nesta tela.</p>
+  <div class="kpi" id="bd-kpis"></div>
+  <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
+  <h3 style="margin:18px 0 6px;color:var(--ink);font-size:16px">📅 Dia a dia</h3>
+  <div class="tablewrap"><table id="bd-table"></table></div>
+  <p style="color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6">*<b>Gasto total estimado</b> = metabolismo basal (~1.900) + atividade do dia a dia (~290) + exercício registrado nos cards (calorias ativas do Apple Watch já com desconto). É uma estimativa, não uma medição. <b>Balanço</b> = comi − gasto total: negativo = déficit. <b>Comi</b> vem das refeições registradas (estimativas por tabela TACO e rótulos). Dias sem treino registrado usam só o gasto basal (~2.190). O dia em andamento fica incompleto até a última refeição. A meta fixa de 2.000 kcal vale desde 30/11. Déficit acumulado em kg usa a aproximação de 7.700 kcal por kg de gordura — é só uma ordem de grandeza.</p>
 </div>
 
 <!-- ===================== ABA TREINO (unificada: Treinos, Alternativo, Dinâmico, Dashboard) ===================== -->
@@ -3587,6 +3599,110 @@ function exportarContexto(){
     if(t.dataset.sub==='sub-dash')t.addEventListener('click',function(){
       setTimeout(function(){charts.forEach(function(c){c.resize();});},60);});
   });
+})();
+</script>
+<script>
+// Balanço do dia — consolida Diário Alimentar (aba Dieta) + cards de treino (Treino Alternativo)
+(function(){
+  var host=document.getElementById('tab-balanco');if(!host)return;
+  var food=document.getElementById('refeicoes-registradas');
+  var pane=document.getElementById('sub-treino-alt');
+  var BASE=2190,META=2000,META_FROM='2026-11-30',MIN_FROM='2026-11-30';
+  var DAYS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function num(t){return parseInt(String(t).replace(/\./g,''),10);}
+  function fmt(v){return Math.round(v).toLocaleString('pt-BR');}
+  function sgn(v){return (v>0?'+':v<0?'−':'')+fmt(Math.abs(v));}
+  function lab(k){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return p[2]+'/'+p[1]+' ('+WD[d.getDay()]+')';}
+  var rows={};
+  function row(k){return rows[k]||(rows[k]={k:k,eat:null,ex:null,tot:null,hasEx:false});}
+  if(food)food.querySelectorAll('details.daygroup').forEach(function(d){
+    var m=(d.id||'').match(/^dia-(\d{4}-\d\d-\d\d)$/);if(!m)return;
+    var sm=d.querySelector('summary');var t=sm&&sm.textContent.match(/Total:\s*~?([\d.]+)/);
+    if(t)row(m[1]).eat=num(t[1]);
+  });
+  if(pane)pane.querySelectorAll('.qcard').forEach(function(card){
+    var qh=card.querySelector('.qh');if(!qh)return;
+    var m=(qh.textContent||'').match(/(\d\d)\/(\d\d)\s*–/);if(!m)return;
+    var mo=parseInt(m[2],10),yr=mo<7?2027:2026;
+    var start=new Date(yr,mo-1,parseInt(m[1],10));
+    card.querySelectorAll('li.ex').forEach(function(li){
+      var nm=li.querySelector('.ex-name');var di=nm?DAYS.indexOf(nm.textContent.trim()):-1;if(di<0)return;
+      var kcl=li.querySelector('.kcl');if(!kcl)return;
+      var t=kcl.textContent;
+      var e=t.match(/Exerc[ií]cio\s*~?([\d.]+)/),dd=t.match(/Dia\s*~?([\d.]+)/);
+      if(!e&&!dd)return;
+      var dt=new Date(start.getTime());dt.setDate(dt.getDate()+di);
+      var r=row(key(dt));r.ex=e?num(e[1]):null;r.tot=dd?num(dd[1]):null;r.hasEx=true;
+    });
+  });
+  var today=key(new Date());
+  var list=Object.keys(rows).filter(function(k){return rows[k].eat!==null||k>=MIN_FROM;}).sort();
+  list.forEach(function(k){
+    var r=rows[k];
+    r.est=(r.tot===null);
+    if(r.tot===null)r.tot=BASE+(r.ex||0);
+    if(r.ex===null)r.ex=0;
+    r.bal=(r.eat!==null)?r.eat-r.tot:null;
+  });
+  var desc=list.slice().reverse();
+  // ---- KPIs (dia mais recente com refeições) ----
+  var kp=document.getElementById('bd-kpis');
+  function kb(l,v,d,g,cls){return '<div class="kbox"><div class="kl">'+l+'</div><div class="kv"'+(cls?' style="color:'+cls+'"':'')+'>'+v+'</div>'+(d?'<div class="kd flat">'+d+'</div>':'')+(g?'<div class="goal">'+g+'</div>':'')+'</div>';}
+  var cur=null;for(var i=list.length-1;i>=0;i--){if(rows[list[i]].eat!==null){cur=rows[list[i]];break;}}
+  if(kp){
+    if(!cur){kp.innerHTML=kb('Balanço','sem registros','','');}
+    else{
+      var isToday=cur.k===today;
+      var title=lab(cur.k)+(isToday?' · hoje (em andamento)':'');
+      var rest=cur.k>=META_FROM?META-cur.eat:null;
+      var html=
+        kb('Comi',fmt(cur.eat)+' kcal','',title)+
+        kb('Exercício',cur.hasEx&&cur.ex?'~'+fmt(cur.ex)+' kcal':(cur.hasEx?'0 kcal':'sem treino'),'','calorias ativas (descontadas)')+
+        kb('Gasto total est.','~'+fmt(cur.tot)+' kcal','',cur.est?'só gasto basal (sem treino registrado)':'basal + dia a dia + exercício')+
+        kb('Balanço',sgn(cur.bal)+' kcal',cur.bal<0?'déficit':'superávit',isToday?'parcial — dia não fechou':'',cur.bal<0?'var(--good)':'var(--bad,#ef4444)');
+      if(rest!==null)html+=kb('Meta 2.000',rest>=0?fmt(rest)+' kcal':'+'+fmt(-rest)+' kcal',rest>=0?'ainda disponível':'acima da meta','');
+      var acc=0,n=0;
+      list.forEach(function(k){var r=rows[k];if(r.eat!==null&&k>=META_FROM&&k!==today){acc+=r.bal;n++;}});
+      if(n)html+=kb('Acumulado ('+n+(n===1?' dia fechado':' dias fechados')+')',sgn(acc)+' kcal',acc<0?'≈ −'+(Math.abs(acc)/7700).toFixed(2).replace('.',',')+' kg de gordura':'≈ +'+(acc/7700).toFixed(2).replace('.',',')+' kg','desde 30/11 · ordem de grandeza');
+      kp.innerHTML=html;
+    }
+  }
+  // ---- tabela ----
+  var tb=document.getElementById('bd-table');
+  if(tb){
+    var h='<tr><th>Data</th><th>Comi (kcal)</th><th>Exercício (kcal)</th><th>Gasto total est.* (kcal)</th><th>Balanço (kcal)</th><th>Meta 2.000</th></tr>';
+    desc.forEach(function(k){
+      var r=rows[k];
+      var meta=(r.eat!==null&&k>=META_FROM)?(META-r.eat>=0?fmt(META-r.eat)+' restantes':'+'+fmt(r.eat-META)+' acima'):'—';
+      var balC=r.bal===null?'—':'<b style="color:'+(r.bal<0?'var(--good)':'var(--bad,#ef4444)')+'">'+sgn(r.bal)+'</b>';
+      h+='<tr><td>'+lab(k)+(k===today?' · em andamento':'')+'</td><td>'+(r.eat!==null?fmt(r.eat):'—')+'</td><td>'+(r.hasEx&&r.ex?'~'+fmt(r.ex):(r.hasEx?'0':'sem treino'))+'</td><td>~'+fmt(r.tot)+(r.est?' (basal)':'')+'</td><td>'+balC+'</td><td>'+meta+'</td></tr>';
+    });
+    tb.innerHTML=h;
+  }
+  // ---- gráfico ----
+  var charts=[];
+  function draw(){
+    if(typeof Chart==='undefined'||charts.length)return;
+    var ds=list.filter(function(k){return rows[k].eat!==null;});
+    if(!ds.length)return;
+    try{
+      charts.push(new Chart(document.getElementById('bd-c1'),{
+        type:'bar',
+        data:{labels:ds.map(function(k){return k.slice(8)+'/'+k.slice(5,7);}),datasets:[
+          {label:'Comi',data:ds.map(function(k){return rows[k].eat;}),backgroundColor:'#38bdf8',borderRadius:4},
+          {label:'Gasto total est.',data:ds.map(function(k){return rows[k].tot;}),backgroundColor:'#f59e0b',borderRadius:4},
+          {type:'line',label:'Meta 2.000',data:ds.map(function(k){return k>=META_FROM?META:null;}),borderColor:'#22c55e',borderDash:[6,4],borderWidth:2,pointRadius:0,spanGaps:false}
+        ]},
+        options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18}},
+          plugins:{legend:{display:true,labels:{color:'#94a3b8',boxWidth:10,font:{size:10}}},datalabels:{display:true,anchor:'end',align:'top',color:'#e2e8f0',font:{size:9,weight:'700'},formatter:function(v,c){return c.dataset.type==='line'?'':Math.round(v).toLocaleString('pt-BR');}}},
+          scales:{x:{ticks:{color:'#64748b',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e293b'},beginAtZero:true,grace:'10%'}}}
+      }));
+    }catch(e){}
+  }
+  var tabBtn=document.querySelector('.tab[data-tab="balanco"]');
+  if(tabBtn)tabBtn.addEventListener('click',function(){setTimeout(function(){draw();charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
 })();
 </script>
 </body>
