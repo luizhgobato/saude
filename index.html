@@ -137,6 +137,13 @@
   .kbox .kd{font-size:12px;font-weight:700;margin-top:3px}
   .kd.down{color:var(--good)} .kd.up{color:var(--good)} .kd.flat{color:var(--muted)}
   .kbox .goal{font-size:11px;color:#64748b;margin-top:4px}
+  /* balanço do dia — cards empilhados (sem rolagem horizontal no celular) */
+  .bd-day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .bd-day .bh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-bottom:10px}
+  .bd-day .bh small{font-weight:600;font-size:11px;color:var(--warn,#f59e0b)}
+  .bd-day .bg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  .bd-day .bg span{display:block;font-size:11px;color:var(--muted)}
+  .bd-day .bg b{font-size:15px}
   /* dieta */
   .meal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--accent)}
   .meal .mh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
@@ -1377,7 +1384,7 @@
   <div class="kpi" id="bd-kpis"></div>
   <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
   <h3 style="margin:18px 0 6px;color:var(--ink);font-size:16px">📅 Dia a dia</h3>
-  <div class="tablewrap"><table id="bd-table"></table></div>
+  <div id="bd-days"></div>
   <p style="color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6">*<b>Gasto total estimado</b> = metabolismo basal (~1.900) + atividade do dia a dia (~290) + exercício registrado nos cards (calorias ativas do Apple Watch já com desconto). É uma estimativa, não uma medição. <b>Balanço</b> = comi − gasto total: negativo = déficit. <b>Comi</b> vem das refeições registradas (estimativas por tabela TACO e rótulos). Dias sem treino registrado usam só o gasto basal (~2.190). O dia em andamento fica incompleto até a última refeição. A meta fixa de 2.000 kcal vale desde 30/11. Déficit acumulado em kg usa a aproximação de 7.700 kcal por kg de gordura — é só uma ordem de grandeza.</p>
 </div>
 
@@ -3678,17 +3685,25 @@ function exportarContexto(){
       kp.innerHTML=html;
     }
   }
-  // ---- tabela ----
-  var tb=document.getElementById('bd-table');
-  if(tb){
-    var h='<tr><th>Data</th><th>Comi (kcal)</th><th>Exercício (kcal)</th><th>Gasto total est.* (kcal)</th><th>Balanço (kcal)</th><th>Meta 2.000</th></tr>';
+  // ---- dia a dia (cards empilhados) ----
+  var dv=document.getElementById('bd-days');
+  if(dv){
+    var h='';
     desc.forEach(function(k){
       var r=rows[k];
       var meta=(r.eat!==null&&k>=META_FROM)?(META-r.eat>=0?fmt(META-r.eat)+' restantes':'+'+fmt(r.eat-META)+' acima'):'—';
-      var balC=r.bal===null?'—':'<b style="color:'+(r.bal<0?'var(--good)':'var(--bad,#ef4444)')+'">'+sgn(r.bal)+'</b>';
-      h+='<tr><td>'+lab(k)+(k===today?' · em andamento':'')+'</td><td>'+(r.eat!==null?fmt(r.eat):'—')+'</td><td>'+(r.hasEx&&r.ex?'~'+fmt(r.ex):(r.hasEx?'0':'sem treino'))+'</td><td>~'+fmt(r.tot)+(r.est?' (basal)':'')+'</td><td>'+balC+'</td><td>'+meta+'</td></tr>';
+      var balC=r.bal===null?'—':'<b style="color:'+(r.bal<0?'var(--good)':'var(--bad,#ef4444)')+'">'+sgn(r.bal)+' kcal</b>';
+      var exC=r.hasEx&&r.ex?'~'+fmt(r.ex)+' kcal':(r.hasEx?'0 kcal':'sem treino');
+      h+='<div class="bd-day"><div class="bh"><span>'+lab(k)+'</span>'+(k===today?'<small>em andamento</small>':'')+'</div>'+
+        '<div class="bg">'+
+        '<div><span>Comi</span><b>'+(r.eat!==null?fmt(r.eat)+' kcal':'—')+'</b></div>'+
+        '<div><span>Exercício</span><b>'+exC+'</b></div>'+
+        '<div><span>Gasto total est.*</span><b>~'+fmt(r.tot)+' kcal'+(r.est?' (basal)':'')+'</b></div>'+
+        '<div><span>Balanço</span>'+balC+'</div>'+
+        '<div><span>Meta 2.000</span><b>'+meta+'</b></div>'+
+        '</div></div>';
     });
-    tb.innerHTML=h;
+    dv.innerHTML=h;
   }
   // ---- gráfico ----
   var charts=[];
