@@ -519,6 +519,13 @@
     #tab-vida .rcard .rb{font-size:11.5px}
     #tab-vida .prio-body .pd{font-size:12px}
   }
+  /* semana-tipo (lista compacta, ok no celular) */
+  .wk7{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0 14px;overflow:hidden}
+  .wk7r{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}
+  .wk7r:last-child{border-bottom:0}
+  .wk7r b{color:var(--accent)}
+  .wk7r small{display:block;color:var(--muted);font-size:11.5px}
+  .wk7r.run{background:rgba(34,197,94,.06)}
   /* ===== layout celular: navegação compacta, subabas em linha, botões discretos ===== */
   .tab .ti{margin-right:6px}
   .tab .ts{display:none}
@@ -558,8 +565,8 @@
 </header>
 
 <div class="tabs">
-  <div class="tab active" data-tab="dieta"><span class="ti">🍽️</span><span class="tf">Dieta</span><span class="ts">Dieta</span></div>
-  <div class="tab" data-tab="balanco"><span class="ti">🔥</span><span class="tf">Balanço do dia</span><span class="ts">Balanço</span></div>
+  <div class="tab active" data-tab="balanco"><span class="ti">🔥</span><span class="tf">Balanço do dia</span><span class="ts">Balanço</span></div>
+  <div class="tab" data-tab="dieta"><span class="ti">🍽️</span><span class="tf">Dieta</span><span class="ts">Dieta</span></div>
   <div class="tab" data-tab="treino"><span class="ti">🏋️</span><span class="tf">Treino</span><span class="ts">Treino</span></div>
   <div class="tab" data-tab="sangue"><span class="ti">🩸</span><span class="tf">Exames de Sangue</span><span class="ts">Sangue</span></div>
   <div class="tab" data-tab="gene"><span class="ti">🧬</span><span class="tf">Exame Genético</span><span class="ts">Genético</span></div>
@@ -976,7 +983,7 @@
 </div>
 
 <!-- ===================== ABA DIETA IDEAL ===================== -->
-<div class="wrap tabpane active" id="tab-dieta">
+<div class="wrap tabpane" id="tab-dieta">
   <button class="print-btn" onclick="document.body.classList.add('printing-dieta');window.addEventListener('afterprint',function(){document.body.classList.remove('printing-dieta')},{once:true});window.print()">🖨️ Imprimir esta aba</button>
   <button class="print-btn" style="margin-left:8px" onclick="var n=document.getElementById('notas-dieta');var open=(n.style.display==='none');n.style.display=open?'block':'none';this.textContent=open?'📝 Fechar bloco de notas':'📝 Abrir bloco de notas'">📝 Abrir bloco de notas</button>
 
@@ -1396,7 +1403,7 @@
 </div>
 
 <!-- ===================== ABA BALANÇO DO DIA ===================== -->
-<div class="wrap tabpane" id="tab-balanco">
+<div class="wrap tabpane active" id="tab-balanco">
   <h2><span class="dot"></span>Balanço do dia — comi × gastei</h2>
   <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 12px">Junta automaticamente o <b>Diário Alimentar</b> (aba Dieta) e os <b>cards de treino</b> (aba Treino). Nada é digitado aqui: cada registro novo nos dois diários aparece sozinho nesta tela.</p>
   <div class="kpi" id="bd-kpis"></div>
@@ -1423,63 +1430,147 @@
     <div class="qbody">
   <div class="lead" style="margin-bottom:14px">
     <ul>
-      <li><span class="tag t-warn">STATUS</span><div>Proposta trazida de outra IA e ajustada aqui com base na sua condromalácia patelar grau 2 bilateral e na sua matemática de carga. É o <b>plano de treino em uso</b> (o plano de periodização anterior e o Treino Dinâmico foram removidos do site) — as sessões são registradas no 📔 Diário de Treino.</div></li>
-      <li><span class="tag t-bad">OBJETIVO NOVO</span><div>Voltar a correr <b>10km em 50min</b>. Decisão de 28/10/2026: <b>1 dia de perna/semana</b> (foco em cadeia posterior — stiff, hip thrust, mesa flexora) + <b>2 dias de superior</b> — a corrida já sobrecarrega bastante o quadríceps, então reduzir a frequência de perna pesada protege o joelho (condromalácia patelar), e 2x/semana de superior já é suficiente pra manutenção de massa sob déficit (não há ganho extra indo pra 3x quando o objetivo é manter, não crescer).</div></li>
-      <li><span class="tag t-bad">JEJUM</span><div><b>Todas as corridas em jejum, sem exceção</b> — inclusive qualidade/intervalado e a tentativa final dos 10km. Escolha sua, ciente de que pode custar um pouco de desempenho justo nas sessões mais intensas. Água + eletrólitos nas sessões ≥45min e no longão (não quebra jejum).</div></li>
-      <li><span class="tag t-warn">HORÁRIO</span><div>Quarta e sexta são dias de escritório com menos tempo — por isso os dois viraram descanso total, sem treino nem corrida. Segunda e quinta agora somam corrida fácil de manhã + musculação no almoço, com horas de intervalo entre as duas sessões.</div></li>
-      <li><span class="tag t-good">PASSOS</span><div><b>Meta mínima: 8.000 passos/dia</b> (média atual: 6.261/dia, set/2026) — detalhe na aba 🌿 Qualidade de Vida.</div></li>
+      <li><span class="tag t-good">PLANO</span><div>Em vigor desde 02/12/2026: <b>musculação de segunda a sábado</b> (3 treinos que se repetem) e <b>corrida na terça, quinta e domingo</b>. As sessões realizadas ficam no 📔 Diário de Treino; o balanço calórico fica na aba 🔥 Balanço.</div></li>
+      <li><span class="tag t-bad">CIRURGIA</span><div>Fundoplicatura robótica em <b>16/11/2026</b>. O cirurgião liberou treino, <b>só sem forçar o abdômen</b> (não informou limite de carga). Por isso o plano usa máquinas, cargas moderadas e nenhum exercício abdominal ou de tronco carregado.</div></li>
+      <li><span class="tag t-warn">JOELHO</span><div><b>Condromalácia patelar grau 2 bilateral</b>: no treino de perna, amplitude curta de flexão do joelho, sem agachamento profundo e sem avanço/búlgaro. Dor durante ou até 24 h depois → a sessão seguinte vira mais leve ou descanso. Sem dois dias de corrida seguidos.</div></li>
+      <li><span class="tag t-good">OBJETIVO</span><div>Prioridade atual: <b>perder gordura</b>, mantendo o músculo (por isso musculação em manutenção, perto da falha só com RIR 3). Meta de corrida: <b>10 km em 50 min</b> (5'00"/km), de médio/longo prazo.</div></li>
+      <li><span class="tag t-good">ZONAS</span><div>Zonas do Apple Watch: Z1 &lt;137 · <b>Z2 138–148</b> · Z3 149–159 · Z4 160–170 · Z5 171+ bpm. Corrida fácil e longão = Z2.</div></li>
+      <li><span class="tag t-good">JEJUM</span><div>Você prefere correr em jejum por conforto gástrico. Pré-treino habitual: meia dose (1 dosador, ~200 mg de cafeína). Coma logo depois da corrida, em volume pequeno e com proteína.</div></li>
+      <li><span class="tag t-good">PASSOS</span><div>Meta mínima: <b>8.000 passos/dia</b> (aba 🌿 Qualidade de Vida).</div></li>
     </ul>
   </div>
-
-  <h3 style="margin:16px 0 8px;color:var(--ink);font-size:14px">✅ Fase 0 — Gate superado (histórico, mantido por registro)</h3>
-  <p style="color:var(--muted);font-size:11.5px;margin-bottom:8px">Decisão de 28/10/2026: Fase 0 encerrada. Seguindo a partir daqui com o <b>Plano por volume semanal</b> abaixo, que usava 130-140bpm como zona 2 praticável (desde 15/11/2026: Z2 = 138–148bpm, zonas do Apple Watch) (não os 110-130bpm teóricos da Condição 2 — na prática, ficar abaixo de 130bpm correndo não é alcançável no condicionamento atual, viraria caminhada). Jejum deixou de ser exigência fixa.</p>
-  <div class="lead" style="margin-bottom:14px">
-    <ul>
-      <li><span class="tag t-bad">POR QUÊ</span><div>Dados do Apple Watch 2021-2026 mostram um padrão objetivo, não só percepção: <b>VO₂ máx caiu de 48 (pico em 2022) pra ~39 em out/2026</b>, abaixo da média em 9 dos últimos 10 meses — e 2026 é, ao mesmo tempo, <b>o ano de menor volume total de exercício</b> da série (1h06min/dia, abaixo até do ano de pandemia) e o de <b>maior peso e % de gordura</b> já registrados (89,78kg, 19,6%). No mesmo período, o diário mostra 5 sessões de FC sustentada ≥160bpm em menos de 3 semanas (até 178bpm por 32min). <b>Esforço alto demais numa base aeróbica em queda, somado a pré-diabetes e LDL historicamente alto, é a combinação que mais justifica avaliação médica antes de qualquer plano de performance</b> — não é cautela genérica.</div></li>
-      <li><span class="tag t-good">CONDIÇÃO 1 — CARDIOLOGISTA ✅ CUMPRIDA</span><div>ECG de repouso e ecocardiograma feitos em <b>11/08/2026</b>, por indicação médica (Dr. Rodrigo Moisés de Almeida Leite) — <b>ambos normais</b> (FEVE 65%, câmaras e valvas normais, ritmo sinusal, sem alterações de condução/repolarização). Detalhe completo na aba 🩻 Exames de Imagem. Isso cobre a avaliação estrutural de repouso; não é um teste de esforço (ECG/ergométrico sob exercício) — se o cardiologista responsável pedir esse exame específico antes de validar esforços no limite, siga a orientação dele. Sem isso, não há mais motivo pra travar cardio em Z2 por falta de avaliação médica.</div></li>
-      <li><span class="tag t-bad">CONDIÇÃO 2 — Z2 DE VERDADE</span><div>O diário mostra "corrida fácil" rotineiramente em 155-178bpm — isso nunca foi Z2. <b>Z2 real pro seu perfil atual: ~110-130bpm.</b> Na prática, isso vai parecer lento demais pro seu ritmo-conforto (~6'50"-7'00"/km historicamente sai a 160bpm+) — é esperado e é o ponto: reconstruir a base aeróbica exige ritmo mais lento que o ritmo "natural" que você já tem. Use o relógio, não a sensação de esforço, pra regular.</div></li>
-      <li><span class="tag t-bad">CONDIÇÃO 3 — VO₂ MÁX SUBINDO</span><div>Só avançar da fase Base pra Construção/Específica na planilha abaixo depois de <b>4 semanas seguidas de VO₂ máx em alta</b> (conferir na tela Preparo Cardiovascular do app Saúde). Enquanto estiver caindo ou estável, repetir a semana de base em vez de progredir — sintoma de que o volume/intensidade reais estão passando da conta de recuperação.</div></li>
-      <li><span class="tag t-good">COMPATÍVEL COM A DIETA</span><div>Treino em Z2 real tem gasto calórico menor por sessão que os esforços atuais em 160bpm+, mas é sustentável todo dia sem comprometer recuperação sob déficit — não conflita com a prioridade de perda de gordura; só exige paciência com o ritmo.</div></li>
-    </ul>
-  </div>
-
-  <h3 style="margin:16px 0 8px;color:var(--ink);font-size:14px">🏃 Corrida — 12 semanas rumo aos 10km em 50min</h3>
-  <p style="color:var(--muted);font-size:11.5px;margin-bottom:8px">Tabela histórica (pré-28/10/2026) — superada pelo <b>Plano por volume semanal</b> abaixo, que é a referência ativa a partir de agora.</p>
-  <div class="tablewrap">
-    <table>
-      <tr><th>Sem</th><th>Fase</th><th>Longão (dom)</th><th>Fácil ×3 (seg/ter/qui)</th><th>Qualidade (sáb)</th></tr>
-      <tr><td>1</td><td>Base</td><td>✅ feito: 35:47 (5,02km, esforço difícil)</td><td>15min Z2</td><td>15min Z2</td></tr>
-      <tr><td>2</td><td>Base</td><td>35-40min <b>Z2</b> (~138-148bpm, Z2 do Watch; bem mais leve que a sem. 1)</td><td>15min Z2</td><td>18min Z2</td></tr>
-      <tr><td>3</td><td>Base</td><td>40-45min Z2</td><td>18min Z2</td><td>20min Z2</td></tr>
-      <tr><td>4</td><td><b>Deload</b></td><td>30min Z2</td><td>12min Z2</td><td>15min Z2</td></tr>
-      <tr><td>5</td><td>Construção</td><td>~4,5km, ritmo livre</td><td>20min Z2</td><td>Tempo: 15min moderado / 25min total</td></tr>
-      <tr><td>6</td><td>Construção</td><td>~5km, ritmo livre</td><td>20min Z2</td><td>Tempo: 18min moderado / 28min total</td></tr>
-      <tr><td>7</td><td>Construção</td><td>~5,5-6km, ritmo livre</td><td>22min Z2</td><td>Tempo: 20min moderado / 30min total</td></tr>
-      <tr><td>8</td><td><b>Deload</b></td><td>30min Z2</td><td>15min Z2</td><td>Tempo leve: 12min</td></tr>
-      <tr><td>9</td><td>Específica</td><td>7km, ritmo livre</td><td>25min Z2</td><td>6× 1km a 5:00-5:10/km (90s trote)</td></tr>
-      <tr><td>10</td><td>Específica</td><td>8km, ritmo livre</td><td>25min Z2</td><td>8× 1km a 5:00/km (90s trote)</td></tr>
-      <tr><td>11</td><td>Específica</td><td><b>10km</b> — ensaio, sem cobrar tempo</td><td>20min Z2</td><td>5km contínuo ~5:00-5:10/km</td></tr>
-      <tr><td>12</td><td>Taper + prova</td><td>5km leve (início da semana)</td><td>10-15min + 3-4 tiros de 100m</td><td>Leve 15-20min → <b>tentativa 10km/50min no fim de semana</b></td></tr>
-    </table>
-  </div>
-  <p style="color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6">Regras fixas: <b>regra de dor do joelho vale igual pra corrida</b> (doeu durante/24h depois → sessão vira mais leve ou descanso). Se sono/apneia estiver ruim numa semana, a <b>corrida fácil corta primeiro</b> — nunca a qualidade nem o longão sem necessidade real. Progressão do longão repeita ~15-20%/sem dentro de cada fase; se pesar demais, repete a semana anterior em vez de avançar.</p>
-<h3 style="margin:16px 0 8px;color:var(--ink);font-size:14px">📅 Lógica do plano por volume semanal</h3>
-  <div class="lead" style="margin-bottom:0">
-    <ul>
-      <li><span class="tag t-good">PLANO ATIVO</span><div>Este é o plano de referência a partir de 28/10/2026, substituindo a Fase 0 e a tabela de 12 semanas (mantidas acima só como histórico). Zona 2 definida como 130-140bpm (atualizada em 15/11/2026 para 138–148bpm, zonas do Apple Watch) — faixa real e praticável no condicionamento atual, confirmada em conversa. Jejum não é mais exigência fixa.</div></li>
-      <li><span class="tag t-good">LÓGICA</span><div>Progressão em ondas: consolidação após pico, depois build gradual (~10-15%/sem), novo pico a cada 3-4 semanas, deload em seguida. Teto de ~38-40km/semana por enquanto, considerando a condromalácia patelar — não ultrapassar sem reavaliação de fisioterapeuta/ortopedista.</div></li>
-      <li><span class="tag t-good">FORÇA — 3x/SEMANA</span><div>Segunda = peito, ombro e tríceps · Terça = costas e bíceps · Quinta = Pernas B. Superior em formato de manutenção (parar com 3 reps sobrando).</div></li>
-    </ul>
-  </div>
-<h3 style="margin:16px 0 8px;color:var(--ink);font-size:14px">📏 Faixas de referência</h3>
-<p style="color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6">Faixas de referência usadas aqui: Z2 ≈ 9'00-9'30/km a 130-140bpm (faixa antiga; hoje Z2 = 138–148bpm; histórico real do relógio, não o critério de 110-130bpm da Fase 0). Intensidade: blocos a 5'45-6'30/km, 150-165bpm, recuperação em trote a 8'30-9'30/km. Se uma cirurgia for marcada, este plano é pausado e substituído por um taper específico — avisar aqui no chat pra reprogramar.</p>
     </div>
   </div>
 
-
   <h2><span class="dot"></span>🏋️ Treino</h2>
+  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 10px">Musculação <b>seg–sáb</b> (3 treinos: A, B e C, que se repetem) · corrida <b>ter, qui e dom</b> · domingo sem musculação.</p>
 
-  <h2><span class="dot"></span>📅 Plano semanal</h2>
+  <div class="disc" style="background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#fecaca">
+    🚫 <b>Fundoplicatura (16/11): nada que force o abdômen.</b> Fora do plano por enquanto: abdominais e prancha, agachamento livre, levantamento terra e stiff, remada curvada, mergulho nas paralelas, hiperextensão, rest-pause e treino até a falha. <b>Sempre expire durante o esforço</b> e nunca prenda a respiração. Use máquinas, carga moderada (parar com ~3 repetições sobrando) e descanso de 60–90 s. Se sentir dor ou pressão no abdômen ou no peito, enjoo forte ou ânsia, pare e avise o cirurgião.
+  </div>
+
+  <h3 style="margin:16px 0 6px;color:var(--ink);font-size:15px">📆 Semana-tipo</h3>
+  <div class="wk7">
+    <div class="wk7r"><b>Seg</b><span>Treino A — peito, ombro e tríceps</span></div>
+    <div class="wk7r run"><b>Ter</b><span>🏃 Corrida fácil Z2 (manhã) + Treino B — costas e bíceps</span></div>
+    <div class="wk7r"><b>Qua</b><span>Treino C — perna</span></div>
+    <div class="wk7r run"><b>Qui</b><span>🏃 Corrida de qualidade (manhã) + Treino A (repete segunda)<small>Sem 0 (esta semana): sem corrida na quinta — já foram 3 dias seguidos.</small></span></div>
+    <div class="wk7r"><b>Sex</b><span>Treino B (repete terça)</span></div>
+    <div class="wk7r"><b>Sáb</b><span>Treino C (repete quarta)</span></div>
+    <div class="wk7r run"><b>Dom</b><span>🏃 Longão Z2 — sem musculação<small>Se as pernas estiverem pesadas do treino de sábado, faça só metade da distância.</small></span></div>
+  </div>
+
+  <h3 style="margin:16px 0 6px;color:var(--ink);font-size:15px">🏋️ Os 3 treinos</h3>
+  <div class="grid">
+    <div class="qcard">
+      <div class="qh">Treino A — peito, ombro e tríceps <small style="color:var(--muted);font-weight:500;font-size:12px">· seg e qui</small></div>
+      <div class="qbody">
+        Aquecimento: 1 série leve (15 reps) no primeiro exercício. Descanso 60–90 s. Expire ao empurrar.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Supino na máquina (convergente)</span><span class="ex-sets">3×10-12</span></li>
+          <li class="ex"><span class="ex-name">Supino inclinado na máquina</span><span class="ex-sets">2×12</span></li>
+          <li class="ex"><span class="ex-name">Crucifixo na máquina (peck deck)</span><span class="ex-sets">2×12-15</span></li>
+          <li class="ex"><span class="ex-name">Desenvolvimento de ombro na máquina (sentado, costas apoiadas)</span><span class="ex-sets">3×10-12</span></li>
+          <li class="ex"><span class="ex-name">Elevação lateral com halteres leves (sentado)</span><span class="ex-sets">3×12-15</span></li>
+          <li class="ex"><span class="ex-name">Tríceps na polia (corda)</span><span class="ex-sets">3×12-15</span></li>
+          <li class="ex"><span class="ex-name">Extensão de tríceps na máquina (sentado)</span><span class="ex-sets">2×12-15</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qh">Treino B — costas e bíceps <small style="color:var(--muted);font-weight:500;font-size:12px">· ter e sex</small></div>
+      <div class="qbody">
+        Aquecimento: 1 série leve (15 reps) no primeiro exercício. Descanso 60–90 s. Expire ao puxar, tronco apoiado e ereto.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Puxada alta (pegada aberta, sentado)</span><span class="ex-sets">3×10-12</span></li>
+          <li class="ex"><span class="ex-name">Remada na máquina com apoio no peito</span><span class="ex-sets">3×10-12</span></li>
+          <li class="ex"><span class="ex-name">Remada unilateral na máquina (sentado)</span><span class="ex-sets">2×12 por lado</span></li>
+          <li class="ex"><span class="ex-name">Face pull na polia (sentado)</span><span class="ex-sets">3×15</span></li>
+          <li class="ex"><span class="ex-name">Rosca alternada com halteres (sentado)</span><span class="ex-sets">3×10-12</span></li>
+          <li class="ex"><span class="ex-name">Rosca martelo com halteres (sentado)</span><span class="ex-sets">2×12</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qh">Treino C — perna <small style="color:var(--muted);font-weight:500;font-size:12px">· qua e sáb</small></div>
+      <div class="qbody">
+        Aquecimento: 5 min de bike leve. Joelho protegido: flexão só até ~60-70°, sem travar o joelho no topo, carga moderada. Expire na subida.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Leg press 45° (pés altos e afastados)</span><span class="ex-sets">3×12-15</span><span class="ex-note">amplitude curta</span></li>
+          <li class="ex"><span class="ex-name">Cadeira flexora (sentado)</span><span class="ex-sets">3×12-15</span></li>
+          <li class="ex"><span class="ex-name">Cadeira extensora — arco curto (90° → 45°)</span><span class="ex-sets">2×12-15</span><span class="ex-note">carga leve, sem estender por completo</span></li>
+          <li class="ex"><span class="ex-name">Elevação pélvica na máquina</span><span class="ex-sets">3×12-15</span><span class="ex-note">carga moderada, sem prender a respiração</span></li>
+          <li class="ex"><span class="ex-name">Cadeira abdutora e adutora</span><span class="ex-sets">2×15 cada</span></li>
+          <li class="ex"><span class="ex-name">Panturrilha sentado (máquina)</span><span class="ex-sets">3×15-20</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 6px;color:var(--ink);font-size:15px">🏃 Corrida — estrutura e fases</h3>
+  <div class="lead" style="margin-top:6px;margin-bottom:12px;padding:14px 16px">
+    <ul>
+      <li><span class="tag t-good">TER</span><div><b>Fácil Z2</b> (138–148 bpm), 5–8 km conforme a fase. Respiração rítmica; se a FC passar de 148, reduza o ritmo.</div></li>
+      <li><span class="tag t-warn">QUI</span><div><b>Qualidade</b>: 10 min de aquecimento em Z2 + bloco principal + 5 min de soltura. O bloco muda por fase (fartlek leve → tempo → intervalado). Esforço firme, sem sprint máximo.</div></li>
+      <li><span class="tag t-good">DOM</span><div><b>Longão Z2</b>, 8 → 14 km. Água e eletrólitos acima de 45 min.</div></li>
+      <li><span class="tag t-bad">REGRAS</span><div>Progressão de no máximo <b>+10% por semana</b>; a cada 4ª semana, <b>deload</b> (−30%). Teto de ~<b>38-40 km/semana</b> (joelho). Nunca 2 dias de corrida seguidos. Dor no joelho → corta a sessão. Esforço intenso e respiração forçada: confirme com o cirurgião antes de iniciar as fases de velocidade.</div></li>
+    </ul>
+  </div>
+  <div class="grid">
+    <div class="qcard">
+      <div class="qh">Fase 1 — Retomada e base <small style="color:var(--muted);font-weight:500;font-size:12px">· sem 1–4 (07/12–03/01)</small></div>
+      <div class="qbody">
+        Objetivo: 3 corridas por semana sem dor e 10 km em Z2 confortável. Ritmo Z2 hoje: ~9'00"–9'30"/km.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Terça</span><span class="ex-sets">5–6 km Z2</span></li>
+          <li class="ex"><span class="ex-name">Quinta</span><span class="ex-sets">~5 km fartlek leve: 6× (1 min mais firme / 2 min leve), FC até ~160</span></li>
+          <li class="ex"><span class="ex-name">Domingo</span><span class="ex-sets">8 → 9 → 10 km; sem 4 (deload): 7 km</span></li>
+          <li class="ex"><span class="ex-name">Volume</span><span class="ex-sets">18–22 km/sem</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qh">Fase 2 — Construção aeróbica <small style="color:var(--muted);font-weight:500;font-size:12px">· sem 5–10</small></div>
+      <div class="qbody">
+        Objetivo: baixar o ritmo médio mantendo a FC. Marco (sem 10): teste de 5 km, alvo ~36 min (7'10"/km), nível que você já correu antes.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Terça</span><span class="ex-sets">6–7 km Z2</span></li>
+          <li class="ex"><span class="ex-name">Quinta</span><span class="ex-sets">tempo: 2×8 min → 2×10 min → 3×8 min a ~7'15"–7'45"/km (FC 150–160), 2 min de trote entre blocos</span></li>
+          <li class="ex"><span class="ex-name">Domingo</span><span class="ex-sets">10 → 12 km Z2; sem 8 (deload): 8 km</span></li>
+          <li class="ex"><span class="ex-name">Volume</span><span class="ex-sets">24–30 km/sem</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qh">Fase 3 — Velocidade <small style="color:var(--muted);font-weight:500;font-size:12px">· sem 11–18</small></div>
+      <div class="qbody">
+        Objetivo: 10 km em ~62–65 min (6'15"–6'30"/km) até a semana 18.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Terça</span><span class="ex-sets">7–8 km Z2</span></li>
+          <li class="ex"><span class="ex-name">Quinta</span><span class="ex-sets">intervalado: 5×1 km a 6'30"–6'45"/km → 6×1 km a 6'15"–6'30"/km, 2 min de trote</span></li>
+          <li class="ex"><span class="ex-name">Domingo</span><span class="ex-sets">12 → 14 km Z2; deload nas sem 12 e 16</span></li>
+          <li class="ex"><span class="ex-name">Volume</span><span class="ex-sets">30–36 km/sem</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qh">Fase 4 — Específica <small style="color:var(--muted);font-weight:500;font-size:12px">· sem 19 em diante</small></div>
+      <div class="qbody">
+        Objetivo: 10 km em ≤ 55 min (5'30"/km), depois 5'00"/km.
+        <ul class="ex-list">
+          <li class="ex"><span class="ex-name">Terça</span><span class="ex-sets">7–8 km Z2</span></li>
+          <li class="ex"><span class="ex-name">Quinta</span><span class="ex-sets">6×1 km a 5'45" → 5×1,2 km a 5'30" → 6×1 km a 5'00"–5'10"; tempo de 5 km a ~5'40"</span></li>
+          <li class="ex"><span class="ex-name">Domingo</span><span class="ex-sets">12–14 km Z2, com os últimos 2 km mais firmes</span></li>
+          <li class="ex"><span class="ex-name">Teste</span><span class="ex-sets">10 km a cada 4–6 semanas, sem cobrar tempo</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="disc">
+    📏 <b>Realismo da meta:</b> hoje você corre ~9'18"/km em 10 km; 10 km em 50 min exige 5'00"/km, cerca de <b>46% mais rápido</b>. É uma meta de médio/longo prazo (a ordem de grandeza é de <b>vários meses a cerca de 1 ano</b> com constância, sem lesão e perdendo peso — estimativa, não promessa). Os marcos das fases servem justamente para checar se está no caminho; se um marco atrasar, repita a fase em vez de forçar.
+  </div>
+
+<h2><span class="dot"></span>📆 Registro semanal (realizado)</h2>
   <h3 style="margin-bottom:8px;color:var(--muted);font-size:14px">Semanas anteriores</h3>
   <details class="qcard" style="margin-bottom:10px">
     <summary class="qh" style="cursor:pointer">05/10 – 11/10<span class="wk-km">31,00 km</span></summary>
@@ -1657,76 +1748,6 @@
         <div class="wk-types">
           <div class="col"><div class="lbl">Realizado</div><ul><li>1× corrida matinal 6,62 km (Seg, 149 bpm médio — Z3 baixa; 2 de 7 parciais em Z2)</li><li>1× força peito, ombro e tríceps 54 min (Seg, 128 bpm médio)</li><li>1× corrida 8,00 km (Ter, 148 bpm médio — Z2 42% · Z3 42% do tempo)</li><li>1× força 38 min (Ter, 127 bpm médio)</li><li>1× corrida 10,02 km (Qua, 149 bpm médio — Z2 35% · Z3 37% · Z4+Z5 15%)</li></ul></div>
         </div>
-      </div>
-    </div>
-  </div>
-
-
-  <h2><span class="dot"></span>Treino detalhado por dia</h2>
-  <div class="grid">
-    <div class="qcard">
-      <div class="qh">Segunda — Peito, ombro e tríceps + Z2 5km</div>
-      <div class="qbody">
-        Manutenção: parar com 3 reps sobrando · sem rest-pause/drop set.
-        <ul class="ex-list">
-          <li class="ex"><span class="ex-name">Supino na máquina</span><span class="ex-sets">3×6-10</span><span class="ex-note">aquec 2×</span></li>
-          <li class="ex"><span class="ex-name">Desenvolvimento de ombro</span><span class="ex-sets">2×6-10</span></li>
-          <li class="ex"><span class="ex-name">Elevação lateral na máquina</span><span class="ex-sets">2×10-12</span></li>
-          <li class="ex"><span class="ex-name">Mergulho nas paralelas</span><span class="ex-sets">2×6-10</span></li>
-          <li class="ex"><span class="ex-name">Corrida Z2</span><span class="ex-sets">5 km · Z2 · 138–148 bpm</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Terça — Costas e bíceps + fartlek ~4km</div>
-      <div class="qbody">
-        Manutenção: parar com 3 reps sobrando · sem rest-pause/drop set.
-        <ul class="ex-list">
-          <li class="ex"><span class="ex-name">Puxada alta na máquina</span><span class="ex-sets">3×6-10</span><span class="ex-note">aquec 2×</span></li>
-          <li class="ex"><span class="ex-name">Remada cavalinho</span><span class="ex-sets">3×6-10</span></li>
-          <li class="ex"><span class="ex-name">Rosca direta</span><span class="ex-sets">2×8-10</span></li>
-          <li class="ex"><span class="ex-name">Fartlek</span><span class="ex-sets">~4 km · aquec 130–140 · blocos 150–165 · trote até ~140</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Quarta — Descanso total</div>
-      <div class="qbody">Sem treino.</div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Quinta — Corrida fácil (manhã) + Pernas B (almoço)</div>
-      <div class="qbody">
-        Alongamento dinâmico (3-5min): posterior de quadril + ativação de glúteo. Descanso: 30-45s entre séries.
-        <ul class="ex-list">
-          <li class="ex"><span class="ex-name">Corrida Z2 (jejum)</span><span class="ex-sets">manhã · 5 km · Z2 · 138–148 bpm</span></li>
-          <li class="ex"><span class="ex-name">Stiff</span><span class="ex-sets">4×10-15</span><span class="ex-note">almoço · aquec 2× · parar antes da falha</span></li>
-          <li class="ex"><span class="ex-name">Agachamento búlgaro</span><span class="ex-sets">4×10-12 por perna</span><span class="ex-note">parar antes da falha</span></li>
-          <li class="ex"><span class="ex-name">Mesa flexora</span><span class="ex-sets">3×12-15 + rest-pause</span></li>
-          <li class="ex"><span class="ex-name">Elevação pélvica (hip thrust)</span><span class="ex-sets">3×10-15 até a falha</span></li>
-          <li class="ex"><span class="ex-name">Cadeira abdutora + adutora</span><span class="ex-sets">2×15 cada</span><span class="ex-note">superset</span></li>
-          <li class="ex"><span class="ex-name">Hiperextensão</span><span class="ex-sets">3×12-15</span></li>
-          <li class="ex"><span class="ex-name">Prancha isométrica</span><span class="ex-sets">3×30-45s</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Sexta — Descanso total</div>
-      <div class="qbody">Sem treino.</div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Sábado — Z2 ~5km</div>
-      <div class="qbody">
-        <ul class="ex-list">
-          <li class="ex"><span class="ex-name">Corrida Z2</span><span class="ex-sets">~5 km · Z2 · 138–148 bpm</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="qcard">
-      <div class="qh">Domingo — Longão 11km</div>
-      <div class="qbody">
-        <ul class="ex-list">
-          <li class="ex"><span class="ex-name">Longão</span><span class="ex-sets">11 km · Z2 · 138–148 bpm</span><span class="ex-note">água + eletrólitos se passar de 45min</span></li>
-        </ul>
       </div>
     </div>
   </div>
@@ -3487,6 +3508,7 @@ function exportarContexto(){
       }));
     }catch(e){}
   }
+  if(host.classList.contains('active'))setTimeout(draw,0);
   var tabBtn=document.querySelector('.tab[data-tab="balanco"]');
   if(tabBtn)tabBtn.addEventListener('click',function(){setTimeout(function(){draw();charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
 })();
