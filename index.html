@@ -519,6 +519,29 @@
     #tab-vida .rcard .rb{font-size:11.5px}
     #tab-vida .prio-body .pd{font-size:12px}
   }
+  /* ===== layout celular: navegação compacta, subabas em linha, botões discretos ===== */
+  .tab .ti{margin-right:6px}
+  .tab .ts{display:none}
+  @media screen and (max-width:768px){
+    header{padding:16px 14px 6px}
+    header h1{font-size:22px}
+    header p{font-size:12px;margin:2px 0 0}
+    .badge{font-size:10.5px;margin-top:6px;padding:2px 9px}
+    .export-btn{padding:5px 12px;font-size:11.5px;margin-top:8px;background:none;border-color:var(--line);color:var(--muted)}
+    .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 0;padding:0 8px}
+    .tabs .tab:last-child:nth-child(odd){grid-column:auto}
+    .tab{flex-direction:column;gap:3px;padding:7px 2px 6px;min-height:0;border:1px solid transparent;border-radius:10px;font-size:10px;line-height:1.15}
+    .tab .ti{display:block;margin:0;font-size:18px;line-height:1}
+    .tab .tf{display:none}
+    .tab .ts{display:block;font-size:10px;font-weight:600}
+    .tab.active{background:rgba(56,189,248,.14);border-color:var(--accent);color:var(--accent)}
+    .subtabs{display:flex;flex-wrap:nowrap;gap:0;margin:8px 0 10px;border-bottom:1px solid var(--line)}
+    .subtabs .subtab:last-child:nth-child(odd){grid-column:auto}
+    .subtab{flex:1;min-height:0;padding:9px 4px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:13px;margin-bottom:-1px;white-space:nowrap}
+    .subtab.active{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+    .print-btn[onclick*="window.print"]{display:none}
+    .print-btn{margin:6px 0 0 !important;padding:5px 12px;font-size:12px;font-weight:500;background:none;border-style:dashed;color:var(--muted)}
+  }
 </style>
 </head>
 <body>
@@ -530,17 +553,17 @@
 </header>
 
 <div class="tabs">
-  <div class="tab active" data-tab="dieta">🍽️ Dieta</div>
-  <div class="tab" data-tab="balanco">🔥 Balanço do dia</div>
-  <div class="tab" data-tab="treino">🏋️ Treino</div>
-  <div class="tab" data-tab="sangue">🩸 Exames de Sangue</div>
-  <div class="tab" data-tab="gene">🧬 Exame Genético</div>
-  <div class="tab" data-tab="bio">⚖️ Bioimpedância</div>
-  <div class="tab" data-tab="endo">🔬 Endoscopia</div>
-  <div class="tab" data-tab="imagem">🩻 Exames de Imagem</div>
-  <div class="tab" data-tab="sono">😴 Sono (PSG)</div>
-  <div class="tab" data-tab="vida">🌿 Qualidade de Vida</div>
-  <div class="tab" data-tab="meds">💊 Remédios & Suplementos</div>
+  <div class="tab active" data-tab="dieta"><span class="ti">🍽️</span><span class="tf">Dieta</span><span class="ts">Dieta</span></div>
+  <div class="tab" data-tab="balanco"><span class="ti">🔥</span><span class="tf">Balanço do dia</span><span class="ts">Balanço</span></div>
+  <div class="tab" data-tab="treino"><span class="ti">🏋️</span><span class="tf">Treino</span><span class="ts">Treino</span></div>
+  <div class="tab" data-tab="sangue"><span class="ti">🩸</span><span class="tf">Exames de Sangue</span><span class="ts">Sangue</span></div>
+  <div class="tab" data-tab="gene"><span class="ti">🧬</span><span class="tf">Exame Genético</span><span class="ts">Genético</span></div>
+  <div class="tab" data-tab="bio"><span class="ti">⚖️</span><span class="tf">Bioimpedância</span><span class="ts">Bio</span></div>
+  <div class="tab" data-tab="endo"><span class="ti">🔬</span><span class="tf">Endoscopia</span><span class="ts">Endo</span></div>
+  <div class="tab" data-tab="imagem"><span class="ti">🩻</span><span class="tf">Exames de Imagem</span><span class="ts">Imagem</span></div>
+  <div class="tab" data-tab="sono"><span class="ti">😴</span><span class="tf">Sono (PSG)</span><span class="ts">Sono</span></div>
+  <div class="tab" data-tab="vida"><span class="ti">🌿</span><span class="tf">Qualidade de Vida</span><span class="ts">Vida</span></div>
+  <div class="tab" data-tab="meds"><span class="ti">💊</span><span class="tf">Remédios & Suplementos</span><span class="ts">Remédios</span></div>
 </div>
 
 <div class="wrap tabpane" id="tab-sangue">
