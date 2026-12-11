@@ -44,8 +44,8 @@ perguntas. **A cada registro: editar o HTML e publicar em `master` sem pedir con
 
 - **Pesos informados são do alimento cozido/pronto**, salvo quando ele avisar que é cru.
   Quando não passar o peso é porque não sabe: **estimar** (sem perguntar).
-- Iogurte "da fazenda" = **Fazenda Bela Vista** (tipo não informado; assumido natural
-  desnatado 170 g, ~70 kcal).
+- Iogurte "da fazenda" = **Fazenda Bela Vista natural desnatado** 170 g (confirmado em
+  11/12): ~72 kcal · ~6,5 g proteína · ~10 g carbo · 0 g gordura.
 - Saúde (11/12/2026): clomifeno ~12,5 mg/dia, vai subir para **25 mg/dia**; urologista já
   consultado, retorno após os 40 anos; cirurgia de **desvio de septo e garganta** em 2027
   (apneia leve na polissonografia de 19/08/2026). Não registrar exercícios/cargas da
@@ -140,8 +140,7 @@ efervescência (comprimidos).
 
 ## Pendências / perguntas em aberto
 
-- Tipo do iogurte Fazenda Bela Vista (natural desnatado × integral); Batavo de 122 g de
-  10/12 assumido grego zero; passos de 09/12–11/12 não registrados.
+- Batavo de 122 g de 10/12 assumido grego zero; passos de 09/12–11/12 não registrados.
 - Doses atuais de zinco, D3+K2, metilfolato e B12; reforço da hepatite B (anti-HBs 8,8).
 - Antigos: corrigir M&M's de 04/12 em ~13 kcal; cardápio de 2.000 kcal "seguro" na aba
   Dieta; Treino B de 04/12 não registrado; lanche da tarde de 02/12; marca do whey em
