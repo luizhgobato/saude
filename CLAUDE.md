@@ -15,13 +15,16 @@ GitHub Pages (`master`). O site é **público por decisão do Luiz**.
   impacto/ROM ao sugerir exercícios de perna.
 - **Fundoplicatura robótica total em 16/11/2026.** O cirurgião liberou treinar, "só não
   forçar abdômen": sem exercício abdominal, sem Valsalva (expirar no esforço), sem bebida
-  gasosa (não consegue arrotar). Liberação para esforço intenso (limiar/tiros) ainda
-  **não confirmada** — perguntar de novo quando houver chance.
+  gasosa (não consegue arrotar). **Esforço intenso (limiar/tiros) e peito pesado liberados**
+  pelo cirurgião (informado em 11/12/2026); as restrições de abdômen continuam.
 - Objetivo de corrida em andamento: voltar a correr 10 km em 50 min (ver planilha em
   `tab-treino-alt`). Prefere correr em jejum.
 - **Volume de corrida (11/12/2026):** quer progressão **agressiva**, não conservadora.
   Metas: 40 → 45 → 50 → 40 (descarga) → 55 → 60 → 65 → 50 km/sem, depois 60–65.
-  5 corridas/semana (seg, ter, qui, sex, dom), dias seguidos liberados por ele.
+  5 corridas/semana: seg fácil · ter tiros · qui limiar · sex fácil · **sáb longão**
+  (domingo se não der); dias seguidos liberados por ele. Musculação: seg A · ter B · qua C ·
+  qui A · sex B · dom C (sábado sem musculação; se o longão for no domingo, a perna sai).
+  Janeiro/2027: viagem — metas viram teto, ele vai tentar correr.
   Limite que não muda: longão ≤ +10% da maior corrida dos últimos 30 dias (Frandsen, BJSM 2025).
 - Quem decide é o Luiz. Estilo: português, direto, sem enrolação, tela de celular.
 
@@ -38,6 +41,15 @@ perguntas. **A cada registro: editar o HTML e publicar em `master` sem pedir con
    e a aba Balanço do dia).
 4. `git add index.html && git commit` (com as linhas de atribuição pedidas pelo ambiente)
    → `git pull --rebase -q` → `git push origin master`.
+
+- **Pesos informados são do alimento cozido/pronto**, salvo quando ele avisar que é cru.
+  Quando não passar o peso é porque não sabe: **estimar** (sem perguntar).
+- Iogurte "da fazenda" = **Fazenda Bela Vista** (tipo não informado; assumido natural
+  desnatado 170 g, ~70 kcal).
+- Saúde (11/12/2026): clomifeno ~12,5 mg/dia, vai subir para **25 mg/dia**; urologista já
+  consultado, retorno após os 40 anos; cirurgia de **desvio de septo e garganta** em 2027
+  (apneia leve na polissonografia de 19/08/2026). Não registrar exercícios/cargas da
+  musculação (ele não quer).
 
 ## Formato da resposta no chat (preferências permanentes)
 
@@ -97,7 +109,7 @@ efervescência (comprimidos).
 
 - Semana 07–13/12: Seg Treino A + tiros; Ter descanso; Qua corrida 8,01 km; Qui limiar
   (4 km a 6'33", 175 bpm, mais forte que o prescrito) + Treino B (costas/bíceps);
-  Sex Treino C (perna) às 07:53 (62 min), corrida de 4 km ainda sem registro; Sáb longão
+  Sex Treino C (perna) às 07:53 (62 min), corrida de 4 km opcional (talvez não faça); Sáb longão
   15–16,5 km Z2 (teto +10% sobre 15,03 km de 14/11; atenção ao joelho); Dom descanso.
   Meta da semana: 40 km.
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
@@ -115,11 +127,9 @@ efervescência (comprimidos).
 
 ## Pendências / perguntas em aberto
 
-- Confirmar com o cirurgião a liberação de esforço intenso e de peito pesado.
-- Qual iogurte foi o "1 pote" de 10/12 (assumido natural desnatado 170 g) e se o Batavo
-  de 122 g (assumido grego zero) é outro pote; quantidade de frango/sobrecoxa (peso pronto
-  assumido); passos de 09/12–11/12 não registrados.
-- Exercícios e cargas das musculações (A seg, B qui, C sex) não informados.
+- Tipo do iogurte Fazenda Bela Vista (natural desnatado × integral); Batavo de 122 g de
+  10/12 assumido grego zero; passos de 09/12–11/12 não registrados.
+- Doses atuais de zinco, D3+K2, metilfolato e B12; reforço da hepatite B (anti-HBs 8,8).
 - Antigos: corrigir M&M's de 04/12 em ~13 kcal; cardápio de 2.000 kcal "seguro" na aba
   Dieta; Treino B de 04/12 não registrado; lanche da tarde de 02/12; marca do whey em
   dias antigos; peso do temaki; detalhes do Frappuccino.
