@@ -993,9 +993,17 @@
   </div>
 
   <div class="subpane active" id="sub-dieta-cardapio">
+  <div class="lead" style="margin-bottom:14px;border-color:rgba(34,197,94,.45)">
+    <h3>🎯 Metas vigentes — desde 30/11/2026</h3>
+    <ul>
+      <li><span class="tag t-good">CALORIAS</span><div><b>2.000 kcal/dia</b>, fixas. Objetivo: perder gordura.</div></li>
+      <li><span class="tag t-good">MACROS</span><div>Proteína <b>173 g</b> (2,0 g/kg · 35%) · Carboidrato <b>~190 g</b> (38%) · Gordura <b>~60 g</b> (27%) · Fibras <b>~28 g</b>. Base: peso de 86,5 kg (bioimpedância de 01/12).</div></li>
+      <li><span class="tag t-warn">ATENÇÃO</span><div>O cardápio abaixo é de <b>julho</b> (~2.115 kcal, proteína ~188 g) e ainda não foi refeito para 2.000 kcal. Vale como lista de opções; as metas acima são as que contam no diário alimentar.</div></li>
+    </ul>
+  </div>
   <div id="notas-dieta" class="qcard" style="display:none;margin-bottom:14px">
   <div class="lead">
-    <h3>🍽️ Dieta — protocolo recomposição corporal (jul/2026)</h3>
+    <h3>🍽️ Cardápio de referência (jul/2026)</h3>
     <ul>
       <li><span class="tag t-warn">CÁLCULO (recalibrado pela rotina real)</span><div>TMB InBody: <b>1.900 kcal</b> (medido em 22/09, peso 90,5; em 01/12: <b>1.868 kcal</b>, peso 86,5) + NEAT <b>~290 kcal</b> + exercício médio real dos últimos 10 dias de diário (28/09-07/10, estimativa ajustada) <b>~462 kcal/dia</b> → <b>TDEE recalibrado ~2.650-2.740 kcal</b> (faixa entre estimativa ajustada e valor bruto do relógio). Cardápio ajustado para <b>~2.000 kcal</b> — déficit real <b>~700 kcal/dia (~0,64 kg gordura/semana)</b>, dentro da faixa recomendada de ~0,5-1%/semana.</div></li>
       <li><span class="tag t-good">MACROS (TACO)</span><div>Recalculado pela <b>Tabela TACO/UNICAMP</b>: Proteína <b>~188 g</b> (2,1 g/kg) · Carboidrato <b>~156 g</b> · Gordura <b>~69 g</b>. Sem azeite (removido do cardápio) e com frutas acrescentadas (banana no café, maçã à noite) pra cobrir a lacuna de fibra identificada.</div></li>
@@ -1867,6 +1875,27 @@
 
 <!-- ===================== ABA BALANÇO DO DIA ===================== -->
 <div class="wrap tabpane active" id="tab-balanco">
+  <details class="qcard" open style="margin-bottom:14px">
+    <summary class="qh" style="cursor:pointer">📌 Próximos passos e pendências</summary>
+    <div class="qbody">
+      <ul class="ex-list">
+        <li class="ex"><span class="ex-name">29/12 – 05/01</span><span class="ex-sets">🔬 Bioimpedância: de manhã, em jejum, sem exercício antes</span></li>
+        <li class="ex"><span class="ex-name">4–6 sem. após</span><span class="ex-sets">🩸 Testosterona e estradiol depois de subir o clomifeno para 25 mg (data da troca a confirmar)</span></li>
+        <li class="ex"><span class="ex-name">Janeiro</span><span class="ex-sets">✈️ Viagem: metas de corrida viram teto</span></li>
+        <li class="ex"><span class="ex-name">2027</span><span class="ex-sets">👃 Cirurgia de desvio de septo e garganta (data a definir)</span></li>
+        <li class="ex"><span class="ex-name">~Ago/2027</span><span class="ex-sets">😴 Repetir a polissonografia para comparar com a de 19/08/2026</span></li>
+        <li class="ex"><span class="ex-name">Fev/2030</span><span class="ex-sets">🩺 Retorno ao urologista (após os 40 anos)</span></li>
+        <li class="ex"><span class="ex-name">Pendente</span><span class="ex-sets">💉 Reforço da hepatite B (anti-HBs 8,8 = sem proteção)</span></li>
+        <li class="ex"><span class="ex-name">Informar</span><span class="ex-sets">💊 Doses atuais de zinco, D3+K2, metilfolato e B12</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <h2><span class="dot"></span>⚖️ Peso</h2>
+  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 10px">Pese todo dia de manhã, em jejum, depois de ir ao banheiro, e mande o número. O que vale é a <b>média de 7 dias</b>: o peso de um dia só oscila 1–2 kg com água e intestino.</p>
+  <div class="kpi" id="ps-kpis"></div>
+  <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Peso (kg) — pontos: pesagens · linha: média de 7 dias · tracejado: meta 85 kg</div><div class="chartbox" style="height:220px"><canvas id="ps-c1"></canvas></div></div>
+
   <h2><span class="dot"></span>Balanço do dia — comi × gastei</h2>
   <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 12px">Junta automaticamente o <b>Diário Alimentar</b> (aba Dieta) e os <b>cards de treino</b> (aba Treino). Nada é digitado aqui: cada registro novo nos dois diários aparece sozinho nesta tela.</p>
   <div class="kpi" id="bd-kpis"></div>
@@ -1977,12 +2006,15 @@
       <li><span class="tag t-warn">TER</span><div><b>Qualidade 1 — tiros curtos</b>: 2 km de aquecimento em Z2 + tiros + 1 km de soltura. Progressão nas fases abaixo.</div></li>
       <li><span class="tag t-warn">QUI</span><div><b>Qualidade 2 — limiar/ritmo</b>: 2 km de aquecimento em Z2 + bloco principal + 1 km de soltura. O bloco muda por fase (limiar contínuo → tempo → intervalado de 1 km). Esforço firme, sem sprint máximo.</div></li>
       <li><span class="tag t-good">SÁB</span><div><b>Longão Z2</b> (domingo se não der), 16,5 → 20 km. Nunca mais que <b>+10% sobre a corrida mais longa dos últimos 30 dias</b>. Água e eletrólitos acima de 45 min.</div></li>
-      <li><span class="tag t-bad">REGRAS</span><div>Volume <b>agressivo</b> (decisão do Luiz em 11/12): <b>+5 km por semana</b>, descarga a cada 4ª semana, até <b>65 km/semana</b>. 5 corridas por semana, com dias seguidos. O que não muda: o <b>longão sobe no máximo 10%</b> sobre o maior dos últimos 30 dias. Dor no joelho que dura até o dia seguinte → repetir o volume da semana em vez de subir. Esforço intenso e respiração forçada: confirme com o cirurgião antes de iniciar as fases de velocidade.</div></li>
+      <li><span class="tag t-bad">REGRAS</span><div>Volume <b>agressivo</b> (decisão do Luiz em 11/12): <b>+5 km por semana</b>, descarga a cada 4ª semana, até <b>65 km/semana</b>. 5 corridas por semana, com dias seguidos. O que não muda: o <b>longão sobe no máximo 10%</b> sobre o maior dos últimos 30 dias. Dor no joelho que dura até o dia seguinte → repetir o volume da semana em vez de subir. Esforço intenso liberado pelo cirurgião (11/12); abdômen continua protegido: expire no esforço, sem prender a respiração.</div></li>
     </ul>
   </div>
   <div class="qcard" style="margin-bottom:12px">
     <div class="qh">📈 Metas de volume semanal <small style="color:var(--muted);font-weight:500;font-size:12px">· definidas em 11/12/2026</small></div>
     <div class="qbody">
+      <div class="kpi" id="lg-teto" style="margin-bottom:10px"></div>
+      <div class="name" style="font-size:12.5px;color:var(--muted);margin:4px 0 0">Km por semana — barras: realizado · linha: meta</div>
+      <div class="chartbox" style="height:210px;margin-top:6px"><canvas id="vol-meta"></canvas></div>
       <table>
         <tr><th>Semana</th><th>Meta</th><th>Longão</th></tr>
         <tr><td>07–13/12</td><td><b>40 km</b></td><td>16,5 km (sáb)</td></tr>
@@ -3798,7 +3830,8 @@ function exportarContexto(){
     var qh=card.querySelector('.qh');if(!qh)return;
     var m=(qh.textContent||'').match(/(\d\d)\/(\d\d)\s*–\s*\d\d\/\d\d/);
     if(!m)return;
-    var start=new Date(2026,parseInt(m[2],10)-1,parseInt(m[1],10));
+    var mo0=parseInt(m[2],10);
+    var start=new Date(mo0<7?2027:2026,mo0-1,parseInt(m[1],10));
     var wkT=start.getTime();
     if(!weekMap[wkT])weekMap[wkT]={t:wkT,lab:m[1]+'/'+m[2],run:0,runMin:0,forca:0,forcaMin:0};
     card.querySelectorAll('li.ex').forEach(function(li){
@@ -4074,6 +4107,159 @@ function exportarContexto(){
   if(host.classList.contains('active'))setTimeout(draw,0);
   var tabBtn=document.querySelector('.tab[data-tab="balanco"]');
   if(tabBtn)tabBtn.addEventListener('click',function(){setTimeout(function(){draw();charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
+})();
+</script>
+<script>
+// Melhorias de 11/12/2026: teto do longão, volume × meta, macros por dia, peso e histórico recolhido
+(function(){
+  var DAYS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  var RUN=/^✅\s*(Corrida|Longão|Intervalado|Fartlek)/i;
+  function dd(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
+  function km1(v){return v.toFixed(1).replace('.',',');}
+  function n(s){return parseFloat(String(s).replace(',','.'));}
+  function kb(l,v,d,g){return '<div class="kbox"><div class="kl">'+l+'</div><div class="kv">'+v+'</div>'+(d?'<div class="kd flat">'+d+'</div>':'')+(g?'<div class="goal">'+g+'</div>':'')+'</div>';}
+  var hasChart=typeof Chart!=='undefined',charts=[];
+  function mk(id,cfg){var el=document.getElementById(id);if(!hasChart||!el)return;try{charts.push(new Chart(el,cfg));}catch(e){}}
+  var today=new Date();today.setHours(0,0,0,0);
+
+  // ---------- corridas dos cards semanais ----------
+  var runs=[],wk={},pane=document.getElementById('sub-treino-alt');
+  if(pane)pane.querySelectorAll('.qcard').forEach(function(card){
+    var qh=card.querySelector('.qh');if(!qh)return;
+    var m=(qh.textContent||'').match(/(\d\d)\/(\d\d)\s*–\s*\d\d\/\d\d/);if(!m)return;
+    var mo=parseInt(m[2],10),start=new Date(mo<7?2027:2026,mo-1,parseInt(m[1],10));
+    card.querySelectorAll('li.ex').forEach(function(li){
+      var nm=li.querySelector('.ex-name'),di=nm?DAYS.indexOf(nm.textContent.trim()):-1;if(di<0)return;
+      var dt=new Date(start.getTime());dt.setDate(dt.getDate()+di);
+      li.querySelectorAll('.act').forEach(function(act){
+        var b=act.querySelector('b');if(!b||!RUN.test(b.textContent.trim()))return;
+        var k=[].map.call(act.querySelectorAll('.m'),function(x){return x.textContent.trim();})
+          .filter(function(t){return /\d\s*km$/.test(t)&&t.indexOf('/km')<0;})[0];
+        var v=k?n(k):0;if(!(v>0))return;
+        runs.push({date:dt,km:v});wk[start.getTime()]=(wk[start.getTime()]||0)+v;
+      });
+    });
+  });
+
+  // ---------- (1) teto do longão: +10% sobre a maior corrida dos últimos 30 dias ----------
+  var lt=document.getElementById('lg-teto');
+  if(lt){
+    var from=new Date(today);from.setDate(from.getDate()-30);
+    var win=runs.filter(function(r){return r.date>from&&r.date<=today;});
+    if(!win.length){lt.innerHTML=kb('Teto do próximo longão','sem corridas em 30 dias','','');}
+    else{
+      var mx=win.reduce(function(a,r){return r.km>a.km||(r.km===a.km&&r.date>a.date)?r:a;},win[0]);
+      var until=new Date(mx.date);until.setDate(until.getDate()+29);
+      var after=win.filter(function(r){return r.date>mx.date;});
+      var nx=after.length?after.reduce(function(a,r){return r.km>a.km?r:a;},after[0]):null;
+      var left=Math.round((until-today)/864e5);
+      lt.innerHTML=
+        kb('Maior corrida (30 dias)',km1(mx.km)+' km',dd(mx.date),'')+
+        kb('Teto do próximo longão',km1(mx.km*1.1)+' km','+10% sobre '+km1(mx.km)+' km','')+
+        kb('Referência vale até',dd(until),left<=0?'último dia':'faltam '+left+(left===1?' dia':' dias'),
+          nx?'depois: teto '+km1(nx.km*1.1)+' km ('+km1(nx.km)+' km de '+dd(nx.date)+')':'depois: sem referência');
+    }
+  }
+
+  // ---------- (2) volume semanal: realizado × meta ----------
+  var META={'2026-12-07':40,'2026-12-14':45,'2026-12-21':50,'2026-12-28':40,'2027-01-04':55,'2027-01-11':60,'2027-01-18':65,'2027-01-25':50};
+  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  var ts={};Object.keys(wk).forEach(function(t){ts[t]=1;});
+  Object.keys(META).forEach(function(k){var p=k.split('-');ts[new Date(+p[0],+p[1]-1,+p[2]).getTime()]=1;});
+  var weeks=Object.keys(ts).map(Number).sort(function(a,b){return a-b;});
+  var curMon=new Date(today);curMon.setDate(curMon.getDate()-((curMon.getDay()+6)%7));
+  mk('vol-meta',{type:'bar',data:{labels:weeks.map(function(t){return dd(new Date(t));}),datasets:[
+    {type:'line',label:'Meta',data:weeks.map(function(t){var v=META[key(new Date(t))];return v===undefined?null:v;}),
+      borderColor:'#f59e0b',backgroundColor:'#f59e0b',borderWidth:2,borderDash:[6,4],pointRadius:3,spanGaps:false,datalabels:{display:false}},
+    {label:'Realizado',data:weeks.map(function(t){return wk[t]?Math.round(wk[t]*10)/10:null;}),
+      backgroundColor:weeks.map(function(t){return t===curMon.getTime()?'#38bdf888':'#38bdf8';}),borderRadius:4,
+      datalabels:{display:true,anchor:'end',align:'top',color:'#e2e8f0',font:{size:9,weight:'700'},formatter:function(v){return v?String(v).replace('.',','):'';}}}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:16}},
+      plugins:{legend:{display:true,position:'bottom',labels:{color:'#94a3b8',boxWidth:10,font:{size:10}}}},
+      scales:{x:{ticks:{color:'#64748b',font:{size:9},maxRotation:60},grid:{display:false}},
+        y:{beginAtZero:true,grace:'10%',ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e293b'}}}}});
+
+  // ---------- (3) macros por dia no diário alimentar ----------
+  var MP=173,MC=190,MG=60,MF=28,PESO=86.5;
+  function grab(t,a,b){var m=t.match(a)||t.match(b);return m?n(m[1]):null;}
+  var food=document.getElementById('refeicoes-registradas');
+  if(food)food.querySelectorAll('details.daygroup').forEach(function(d){
+    var s={k:0,p:0,c:0,g:0,f:0},nf=0,miss=0,cnt=0;
+    d.querySelectorAll('.mtot').forEach(function(el){
+      var t=el.textContent.replace(/ /g,' ');
+      var km=t.match(/([\d.]+)\s*kcal/);if(!km)return;
+      var kc=parseInt(km[1].replace(/\.(?=\d{3})/g,''),10);if(!(kc>0))return;
+      cnt++;s.k+=kc;
+      var p=grab(t,/(?:^|[\s·])P\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*prote/),
+          c=grab(t,/(?:^|[\s·])C\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*carbo/),
+          g=grab(t,/(?:^|[\s·])G\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*gordura/),
+          f=grab(t,/~?([\d,]+)\s*g\s*fibra/,/$^/);
+      if(p===null||c===null||g===null){miss++;return;}
+      s.p+=p;s.c+=c;s.g+=g;if(f===null)nf++;else s.f+=f;
+    });
+    if(!cnt)return;
+    var box=document.createElement('div');
+    box.style.cssText='padding:10px 20px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--muted)';
+    if(miss===cnt){box.innerHTML='Macros: sem dados por refeição neste dia.';}
+    else{
+      var mk2=s.p*4+s.c*4+s.g*9||1;
+      function li(nm,v,meta,kcalPer,perKg){var pct=kcalPer?' · '+Math.round(v*kcalPer/mk2*100)+'%':'';
+        var ok=nm==='Proteína'||nm==='Fibras'?v>=meta*0.95:v<=meta*1.05;
+        return '<div>'+(ok?'✅':'⚠️')+' <b style="color:var(--ink)">'+nm+' '+Math.round(v)+' g</b> (meta '+meta+')'+pct+(perKg?' · '+(v/PESO).toFixed(1).replace('.',',')+' g/kg':'')+'</div>';}
+      box.innerHTML=li('Proteína',s.p,MP,4,true)+li('Carboidrato',s.c,MC,4,false)+li('Gordura',s.g,MG,9,false)+
+        (nf===cnt-miss?'<div>Fibras: sem dado</div>':li('Fibras',s.f,MF,0,false))+
+        (miss||nf?'<div style="font-size:11px">Parcial: '+(miss?miss+' refeição(ões) sem macros':'')+(miss&&nf?' · ':'')+(nf?nf+' sem fibras':'')+'.</div>':'');
+    }
+    var sm=d.querySelector('summary');if(sm)sm.insertAdjacentElement('afterend',box);
+  });
+
+  // ---------- (4) peso ----------
+  // Pesagens: acrescente [data AAAA-MM-DD, kg, 'balança' ou 'InBody'] em ordem de data.
+  var PESOS=[['2026-07-26',93.2,'InBody'],['2026-08-13',90.2,'InBody'],['2026-09-22',90.5,'InBody'],['2026-12-01',86.5,'InBody']];
+  var META_PESO=85;
+  var pk=document.getElementById('ps-kpis');
+  if(pk&&PESOS.length){
+    var pts=PESOS.map(function(e){var p=e[0].split('-');return {d:new Date(+p[0],+p[1]-1,+p[2]),kg:e[1],src:e[2]};});
+    pts.forEach(function(x){var a=pts.filter(function(y){return y.d<=x.d&&(x.d-y.d)<7*864e5;});
+      x.ma=a.reduce(function(s,y){return s+y.kg;},0)/a.length;});
+    var L=pts[pts.length-1],bal=pts.filter(function(x){return x.src==='balança';}).length;
+    var wkAgo=pts.filter(function(x){return (L.d-x.d)>=7*864e5;}).pop();
+    pk.innerHTML=kb('Última pesagem',km1(L.kg)+' kg',dd(L.d)+' · '+L.src,'')+
+      kb('Média de 7 dias',km1(L.ma)+' kg',wkAgo?((L.ma-wkAgo.ma)<=0?'▼ ':'▲ +')+km1(Math.abs(L.ma-wkAgo.ma))+' kg vs '+dd(wkAgo.d):'','')+
+      kb('Meta',META_PESO+' kg',L.ma>META_PESO?'faltam '+km1(L.ma-META_PESO)+' kg':'meta atingida','')+
+      kb('Pesagens na balança',bal+'',bal?'':'comece a mandar o peso diário','');
+    mk('ps-c1',{type:'line',data:{labels:pts.map(function(x){return dd(x.d);}),datasets:[
+      {label:'Pesagem',data:pts.map(function(x){return x.kg;}),showLine:false,pointRadius:4,
+        pointBackgroundColor:pts.map(function(x){return x.src==='InBody'?'#a78bfa':'#38bdf8';}),pointBorderColor:'transparent',datalabels:{display:false}},
+      {label:'Média 7 dias',data:pts.map(function(x){return Math.round(x.ma*10)/10;}),borderColor:'#e2e8f0',borderWidth:2,pointRadius:0,tension:.25,datalabels:{display:false}},
+      {label:'Meta',data:pts.map(function(){return META_PESO;}),borderColor:'#22c55e',borderDash:[6,4],borderWidth:1.5,pointRadius:0,datalabels:{display:false}}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{ticks:{color:'#64748b',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e293b'},suggestedMin:84}}}});
+  }
+
+  // ---------- (7) análises de treino antigas recolhidas ----------
+  var dia=document.getElementById('sub-diario');
+  if(dia){
+    var old=[];
+    [].forEach.call(dia.children,function(el){
+      if(!el.classList||!el.classList.contains('disc'))return;
+      var m=(el.textContent||'').trim().slice(0,40).match(/(\d\d)\/(\d\d)/);if(!m)return;
+      var mo=parseInt(m[2],10),dt=new Date(mo<7?2027:2026,mo-1,parseInt(m[1],10));
+      if(dt<curMon)old.push(el);
+    });
+    if(old.length){
+      var det=document.createElement('details');det.className='qcard';det.style.margin='10px 0';
+      det.innerHTML='<summary class="qh" style="cursor:pointer">📚 Análises de semanas anteriores ('+old.length+')</summary>';
+      var body=document.createElement('div');body.className='qbody';det.appendChild(body);
+      old[0].parentNode.insertBefore(det,old[0]);
+      old.forEach(function(el){body.appendChild(el);});
+    }
+  }
+
+  // gráficos criados com a aba oculta: redimensiona ao trocar de aba
+  document.querySelectorAll('.tab,.subtab').forEach(function(t){
+    t.addEventListener('click',function(){setTimeout(function(){charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
+  });
 })();
 </script>
 </body>

@@ -66,7 +66,7 @@ estimar**. Rótulo manda mais que TACO. Citar fontes de busca com tags de citaç
 chat, nunca nos arquivos. Sugestões de "o que falta para as 2.000 kcal" ficam no chat,
 não no site.
 
-Metas adotadas (suposições de trabalho, ajustar se o Luiz pedir): **2.000 kcal/dia fixas**
+Metas adotadas (exibidas no card "🎯 Metas vigentes" da aba Dieta; ajustar se o Luiz pedir): **2.000 kcal/dia fixas**
 (desde 30/11/2026); peso de referência 86,5 kg (bioimpedância 01/12); proteína **173 g**
 (2,0 g/kg); gordura **~60 g** (~27%); carboidrato **~190 g** (resto); fibras **~28 g**
 (14 g/1.000 kcal). Sintomas × alimentos são acompanhados; suspeitos de estufamento:
@@ -90,6 +90,19 @@ efervescência (comprimidos).
   com blocos `.meal` (`.mt`, `<li>… <span class="kc">~N kcal</span>`, `.mtot`).
   Grupos novos entram antes de `<!-- fim-refeicoes-registradas -->`; refeição nova antes do
   `</details>` do grupo. Saldo = 2.000 − Total. Atualizar o `summary` a cada refeição.
+- **Peso** (aba Balanço, `#ps-kpis`/`#ps-c1`): array `PESOS` no último `<script>` —
+  acrescentar `['AAAA-MM-DD', kg, 'balança']` a cada pesagem que ele mandar (média de 7 dias
+  e gráfico são automáticos). Meta 85 kg (`META_PESO`).
+- **Pendências** (aba Balanço, card "📌 Próximos passos e pendências"): lista estática;
+  atualizar quando algo for resolvido ou surgir data nova.
+- **Metas de volume** (`#lg-teto` + `#vol-meta` no card "📈 Metas de volume semanal"): teto do
+  longão e gráfico calculados das corridas dos cards semanais; metas no objeto `META`
+  (segunda-feira da semana → km) no último `<script>`.
+- **Macros por dia** no diário alimentar: calculados automaticamente das linhas `.mtot`
+  (formato `· ~N g proteína · ~N g carbo · ~N g gordura · ~N g fibra`). Sempre escrever o
+  subtotal nesse formato.
+- Análises antigas do Diário de Treino são recolhidas automaticamente (anteriores à
+  segunda-feira da semana atual).
 - **Balanço do dia / Dashboard**: JS lê `.qcard li.ex`, `.kcl` e as regex
   `/Exerc[ií]cio\s*~?([\d.]+)/` e `/Dia\s*~?([\d.]+)/`; dias `.kcl.plan` são futuros.
   O acumulado conta só dias fechados (déficit em kg ≈ kcal/7.700).
