@@ -19,6 +19,10 @@ GitHub Pages (`master`). O site é **público por decisão do Luiz**.
   **não confirmada** — perguntar de novo quando houver chance.
 - Objetivo de corrida em andamento: voltar a correr 10 km em 50 min (ver planilha em
   `tab-treino-alt`). Prefere correr em jejum.
+- **Volume de corrida (11/12/2026):** quer progressão **agressiva**, não conservadora.
+  Metas: 40 → 45 → 50 → 40 (descarga) → 55 → 60 → 65 → 50 km/sem, depois 60–65.
+  5 corridas/semana (seg, ter, qui, sex, dom), dias seguidos liberados por ele.
+  Limite que não muda: longão ≤ +10% da maior corrida dos últimos 30 dias (Frandsen, BJSM 2025).
 - Quem decide é o Luiz. Estilo: português, direto, sem enrolação, tela de celular.
 
 ## Fluxo de trabalho (padrão desta sessão contínua)
@@ -94,7 +98,8 @@ efervescência (comprimidos).
 - Semana 07–13/12: Seg Treino A + tiros; Ter descanso; Qua corrida 8,01 km; Qui limiar
   (4 km a 6'33", 175 bpm, mais forte que o prescrito) + Treino B (costas/bíceps);
   Sex Treino C (perna) às 07:53 (62 min), corrida de 4 km ainda sem registro; Sáb longão
-  10 km Z2 (atenção ao joelho após a perna de sexta); Dom só 4 km leves.
+  15–16,5 km Z2 (teto +10% sobre 15,03 km de 14/11; atenção ao joelho); Dom descanso.
+  Meta da semana: 40 km.
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
   10/12 fechou em 1.917 kcal com ~925 kcal de exercício (déficit ~1.200/dia — maior que o
   planejado). 11/12 em andamento (whey + 4 ovos às 10:34; almoço será festa da empresa).
