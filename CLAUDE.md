@@ -118,13 +118,14 @@ efervescência (comprimidos).
   whey isolado New Millen Zero Lactose 30 g = 103 kcal (P 26); requeijão light ≈ 150/100 g;
   chocotone Lindt 386/100 g (P 6,9 · C 44 · G ~20); catchup zero ≈ 44/100 g.
 
-## Estado em 11/12/2026 (dia 25 de pós-operatório)
+## Estado em 12/12/2026 (dia 26 de pós-operatório)
 
-- Semana 07–13/12: Seg Treino A + tiros; Ter descanso; Qua corrida 8,01 km; Qui limiar
-  (4 km a 6'33", 175 bpm, mais forte que o prescrito) + Treino B (costas/bíceps);
-  Sex Treino C (perna) às 07:53 (62 min), corrida de 4 km opcional (talvez não faça); Sáb longão
-  15–16,5 km Z2 (teto +10% sobre 15,03 km de 14/11; atenção ao joelho); Dom descanso.
-  Meta da semana: 40 km.
+- Semana 07–13/12 fechada em **37,19 km** (meta 40): Seg tiros; Qua 8,01 km; Qui limiar 4 km
+  a 6'33" (175 bpm); Sex Treino C (corrida opcional não feita); **Sáb longão 15,00 km**
+  (9'14"/km, 149 bpm, deriva de 139 → 163–166 bpm na segunda metade; calor úmido + cerveja
+  na véspera) + 1,17 km de aquecimento; DUX Energy Kick antes e 1 gel Integralmédica no meio.
+  Dom descanso. Próximo longão (19/12): teto **16,5 km** (referência 15,00 km de 12/12).
+- 11/12 fechou em ~2.673 kcal (churrasco + 6 tulipas de cerveja + lanche + chocolate).
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
   10/12 fechou em 1.917 kcal com ~925 kcal de exercício (déficit ~1.200/dia — maior que o
   planejado). 11/12 em andamento (whey + 4 ovos às 10:34; almoço será festa da empresa).
