@@ -126,6 +126,11 @@ efervescência (comprimidos).
   na véspera) + 1,17 km de aquecimento; DUX Energy Kick antes e 1 gel Integralmédica no meio.
   Dom descanso. Próximo longão (19/12): teto **16,5 km** (referência 15,00 km de 12/12).
 - 11/12 fechou em ~2.673 kcal (churrasco + 6 tulipas de cerveja + lanche + chocolate).
+- 12/12 fechou em ~1.903 kcal (beliscos da tarde estimados em ~940 kcal, sem quantidades).
+- 13/12 (dom): bike leve ~1:40 com a família (sem relógio, ~400 kcal estimadas) + força 50 min
+  (grupo não informado); em jejum até 13:17. Padrão observado: chega à tarde com pouca comida
+  e belisca muito. Pergunta em aberto: tirar Treinos A e B para diminuir o tronco (ele
+  perguntou como diminuir músculos do tronco em 13/12; ainda não decidiu).
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
   10/12 fechou em 1.917 kcal com ~925 kcal de exercício (déficit ~1.200/dia — maior que o
   planejado). 11/12 em andamento (whey + 4 ovos às 10:34; almoço será festa da empresa).
