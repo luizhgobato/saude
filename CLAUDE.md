@@ -103,6 +103,7 @@ efervescência (comprimidos).
   subtotal nesse formato.
 - Análises antigas do Diário de Treino são recolhidas automaticamente (anteriores à
   segunda-feira da semana atual).
+- **Aba Balanço (15/12/2026):** sem gráficos; `#bd-weeks` é gerado por JS em blocos por **mês → semana → dia** (treino + dieta do dia, lidos dos cards semanais e do diário). Os gráficos (peso `ps-c1` e comi × gasto `bd-c1`) ficam no sub-tab **Dashboard** do Treino.
 - **Balanço do dia / Dashboard**: JS lê `.qcard li.ex`, `.kcl` e as regex
   `/Exerc[ií]cio\s*~?([\d.]+)/` e `/Dia\s*~?([\d.]+)/`; dias `.kcl.plan` são futuros.
   O acumulado conta só dias fechados (déficit em kg ≈ kcal/7.700).

@@ -2101,13 +2101,11 @@
   <h2><span class="dot"></span>⚖️ Peso</h2>
   <p style="color:var(--muted);font-size:12.5px;margin:4px 0 10px">Pese todo dia de manhã, em jejum. O que vale é a <b>média de 7 dias</b>.</p>
   <div class="kpi" id="ps-kpis"></div>
-  <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Peso (kg) — pontos: pesagens · linha: média de 7 dias · tracejado: meta 85 kg</div><div class="chartbox" style="height:220px"><canvas id="ps-c1"></canvas></div></div>
 
   <h2><span class="dot"></span>🔥 Balanço — treino × dieta por dia</h2>
   <div class="kpi" id="bd-kpis"></div>
   <div id="bd-weeks" class="bd-w"></div>
   <p style="color:var(--muted);font-size:11.5px;margin:6px 0 10px">Gasto = 2.190 (basal + dia a dia) + exercício · Saldo = comi − gasto (negativo = déficit) · Meta: 2.000 kcal.</p>
-  <div class="card" style="margin-top:6px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
 </div>
 
 <!-- ===================== ABA TREINO (Treino, Diário, Dashboard) ===================== -->
@@ -2767,6 +2765,9 @@
   <h2><span class="dot"></span>📊 Dashboard de treino</h2>
   <p style="color:var(--muted);font-size:11.5px;margin-bottom:6px">Gerado automaticamente a partir dos cards semanais do Treino. <b>Corrida:</b> corrida, longão, intervalado e fartlek. <b>Musculação:</b> força e funcional de força. Caminhada, bike e demais ficam de fora. Cada semana nova entra sozinha. Os cards não registram carga (kg), então a musculação é medida por frequência, duração e BPM.</p>
 
+  <h3 style="margin:18px 0 6px;color:var(--ink);font-size:16px">⚖️ Peso e balanço calórico</h3>
+  <div class="card" style="margin-top:0"><div class="name" style="margin-bottom:2px">Peso (kg) — pontos: pesagens · linha: média de 7 dias · tracejado: meta 85 kg</div><div class="chartbox" style="height:220px"><canvas id="ps-c1"></canvas></div></div>
+  <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
   <h3 style="margin:18px 0 6px;color:var(--ink);font-size:16px">🏃 Corrida</h3>
   <div class="kpi" id="rd-kpis"></div>
   <div class="rd-grid" style="margin-top:12px">
@@ -4338,48 +4339,62 @@ function exportarContexto(){
   function sh(t,n){t=String(t).replace(/\s+/g,' ').trim().split(/[;:(]/)[0].trim();return t.length>n?t.slice(0,n-1).trim()+'…':t;}
   function mspan(t,c){return '<span class="m'+(c?' '+c:'')+'">'+t+'</span>';}
   if(dv&&pane){
+    var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    var FIRST_FOOD=Object.keys(rows).filter(function(k){return rows[k].eat!==null;}).sort()[0]||'9999';
     var weeks=[];
     pane.querySelectorAll('.qcard').forEach(function(card){
       var qh=card.querySelector('.qh');if(!qh)return;
       var m=(qh.textContent||'').match(/^\s*(\d\d)\/(\d\d)\s*–\s*(\d\d\/\d\d)/);if(!m)return;
       var mo=parseInt(m[2],10),st=new Date(mo<7?2027:2026,mo-1,parseInt(m[1],10));
-      var wk=qh.querySelector('.wk-km');
-      weeks.push({st:st,title:m[1]+'/'+m[2]+' – '+m[3],km:wk?wk.textContent.replace(/\s*·.*$/,'').trim():'',card:card});
+      weeks.push({st:st,title:m[1]+'/'+m[2]+' – '+m[3],card:card});
     });
     weeks.sort(function(a,b){return b.st-a.st;});
-    var out='';
+    var months={};
     weeks.forEach(function(w){
-      var k0=key(w.st);if(k0<MIN_FROM)return;
-      var days='',acc=0,nd=0,isCur=false;
       w.card.querySelectorAll('li.ex').forEach(function(li){
         var nm=li.querySelector('.ex-name');var di=nm?DAYS.indexOf(nm.textContent.trim()):-1;if(di<0)return;
         var dt=new Date(w.st.getTime());dt.setDate(dt.getDate()+di);var k=key(dt);var r=rows[k]||row(k);
-        var isT=(k===today);if(isT)isCur=true;
+        var tot=r.tot!==null?r.tot:BASE+(r.ex||0);
+        var isT=(k===today);
         var done=li.classList.contains('done'),todo=li.classList.contains('todo');
         var h='<li class="ex '+(done?'done':(todo?'todo':'miss'))+'"><span class="ex-name">'+DAYS[di]+' '+k.slice(8)+'/'+k.slice(5,7)+'</span>';
         if(!done||!li.querySelector('.ex-det > .act:not(.kcl)'))h+='<span class="ex-sets">'+sh((li.querySelector('.ex-sets')||{}).textContent||'',46)+'</span>';
         h+='<div class="ex-det">';
         if(done)li.querySelectorAll('.ex-det > .act:not(.kcl)').forEach(function(a){h+=a.outerHTML;});
         var kc=li.querySelector('.ex-det > .act.kcl');if(kc)h+=kc.outerHTML;
+        var bal=null;
         if(r.eat!==null){
-          var bal=r.eat-r.tot;
+          bal=r.eat-tot;
           h+='<span class="act"><b>🍽️ Comi</b>'+mspan(fmt(r.eat)+' kcal');
           if(r.mac){var M=r.mac;
             h+=mspan('P '+Math.round(M.p)+'/'+MT.p,M.p>=MT.p*.95?'ok':'')+mspan('C '+Math.round(M.c)+'/'+MT.c,M.c<=MT.c*1.05?'':'bad')+mspan('G '+Math.round(M.g)+'/'+MT.g,M.g<=MT.g*1.05?'':'bad')+mspan('F '+Math.round(M.f)+'/'+MT.f,M.f>=MT.f*.95?'ok':'');
           }
           if(isT)h+=mspan(META-r.eat>=0?'faltam '+fmt(META-r.eat)+' p/ 2.000':'+'+fmt(r.eat-META)+' acima','');
-          else{h+=mspan('Saldo '+sgn(bal)+' kcal',bal<0?'ok':'bad');if(k>=META_FROM){acc+=bal;nd++;}}
+          else h+=mspan('Saldo '+sgn(bal)+' kcal',bal<0?'ok':'bad');
           h+='</span>';
-        }else if(done||k<=today){
+        }else if(k>=FIRST_FOOD&&k<=today){
           h+='<span class="act"><b>🍽️ Comi</b>'+mspan('sem registro','')+'</span>';
         }
-        days+=h+'</div></li>';
+        h+='</div></li>';
+        var mk=k.slice(0,7);
+        var M0=months[mk]||(months[mk]={mk:mk,acc:0,nd:0,eat:0,weeks:{},order:[]});
+        var wb=M0.weeks[w.title]||(M0.weeks[w.title]={title:w.title,days:'',acc:0,nd:0,cur:false});
+        if(!M0.weeks[w.title].added){M0.order.push(w.title);M0.weeks[w.title].added=true;}
+        wb.days+=h;if(isT)wb.cur=true;
+        if(bal!==null&&!isT){wb.acc+=bal;wb.nd++;M0.acc+=bal;M0.nd++;M0.eat+=r.eat;}
       });
-      if(!days)return;
-      var sumTxt=(w.km?w.km+' · ':'')+(nd?'saldo '+sgn(acc)+' kcal ('+nd+(nd===1?' dia':' dias')+')':'');
-      var head='<div class="qh">'+w.title+'<span class="wk-km">'+sumTxt+'</span></div>';
-      if(isCur)out+='<div class="qcard">'+head+'<div class="qbody"><ul class="ex-list">'+days+'</ul></div></div>';
-      else out+='<details class="qcard"><summary class="qh" style="cursor:pointer">'+w.title+'<span class="wk-km">'+sumTxt+'</span></summary><div class="qbody"><ul class="ex-list">'+days+'</ul></div></details>';
+    });
+    var out='',curMk=today.slice(0,7);
+    Object.keys(months).sort().reverse().forEach(function(mk){
+      var M0=months[mk];
+      var sum=M0.nd?'saldo '+sgn(M0.acc)+' kcal · média '+fmt(M0.eat/M0.nd)+' kcal/dia ('+M0.nd+' dias)':'sem dieta registrada';
+      var inner='';
+      M0.order.forEach(function(t){
+        var wb=M0.weeks[t];
+        var ws=wb.nd?'saldo '+sgn(wb.acc)+' kcal':'';
+        inner+='<details class="qcard"'+(wb.cur?' open':'')+'><summary class="qh" style="cursor:pointer">'+wb.title+'<span class="wk-km">'+ws+'</span></summary><div class="qbody"><ul class="ex-list">'+wb.days+'</ul></div></details>';
+      });
+      out+='<details class="qcard"'+(mk===curMk?' open':'')+'><summary class="qh" style="cursor:pointer">'+MES[parseInt(mk.slice(5),10)-1]+' '+mk.slice(0,4)+'<span class="wk-km">'+sum+'</span></summary><div class="qbody">'+inner+'</div></details>';
     });
     dv.innerHTML=out;
   }
@@ -4403,9 +4418,10 @@ function exportarContexto(){
       }));
     }catch(e){}
   }
-  if(host.classList.contains('active'))setTimeout(draw,0);
-  var tabBtn=document.querySelector('.tab[data-tab="balanco"]');
-  if(tabBtn)tabBtn.addEventListener('click',function(){setTimeout(function(){draw();charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
+  document.querySelectorAll('.tab,.subtab').forEach(function(t){
+    t.addEventListener('click',function(){setTimeout(function(){draw();charts.forEach(function(c){try{c.resize();}catch(e){}});},80);});
+  });
+  setTimeout(draw,0);
 })();
 </script>
 <script>
