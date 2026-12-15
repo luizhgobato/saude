@@ -138,6 +138,10 @@
   .kd.down{color:var(--good)} .kd.up{color:var(--good)} .kd.flat{color:var(--muted)}
   .kbox .goal{font-size:11px;color:#64748b;margin-top:4px}
   /* balanço do dia — cards empilhados (sem rolagem horizontal no celular) */
+  .bd-w .qcard{margin-bottom:10px}
+  .bd-w .m.ok{color:var(--good)}
+  .bd-w .m.bad{color:var(--bad,#ef4444)}
+  .bd-w .ex-sets{font-size:12px;color:var(--muted)}
   .bd-day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
   .bd-day .bh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-bottom:10px}
   .bd-day .bh small{font-weight:600;font-size:11px;color:var(--warn,#f59e0b)}
@@ -2068,7 +2072,7 @@
 
 <!-- ===================== ABA BALANÇO DO DIA ===================== -->
 <div class="wrap tabpane active" id="tab-balanco">
-  <details class="qcard" open style="margin-bottom:14px">
+  <details class="qcard" style="margin-bottom:14px">
     <summary class="qh" style="cursor:pointer">📌 Próximos passos e pendências</summary>
     <div class="qbody">
       <ul class="ex-list">
@@ -2085,17 +2089,15 @@
   </details>
 
   <h2><span class="dot"></span>⚖️ Peso</h2>
-  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 10px">Pese todo dia de manhã, em jejum, depois de ir ao banheiro, e mande o número. O que vale é a <b>média de 7 dias</b>: o peso de um dia só oscila 1–2 kg com água e intestino.</p>
+  <p style="color:var(--muted);font-size:12.5px;margin:4px 0 10px">Pese todo dia de manhã, em jejum. O que vale é a <b>média de 7 dias</b>.</p>
   <div class="kpi" id="ps-kpis"></div>
   <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Peso (kg) — pontos: pesagens · linha: média de 7 dias · tracejado: meta 85 kg</div><div class="chartbox" style="height:220px"><canvas id="ps-c1"></canvas></div></div>
 
-  <h2><span class="dot"></span>Balanço do dia — comi × gastei</h2>
-  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:4px 0 12px">Junta automaticamente o <b>Diário Alimentar</b> (aba Dieta) e os <b>cards de treino</b> (aba Treino). Nada é digitado aqui: cada registro novo nos dois diários aparece sozinho nesta tela.</p>
+  <h2><span class="dot"></span>🔥 Balanço — treino × dieta por dia</h2>
   <div class="kpi" id="bd-kpis"></div>
-  <div class="card" style="margin-top:12px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
-  <h3 style="margin:18px 0 6px;color:var(--ink);font-size:16px">📅 Dia a dia</h3>
-  <div id="bd-days"></div>
-  <p style="color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6">*<b>Gasto total estimado</b> = metabolismo basal (~1.900) + atividade do dia a dia (~290) + exercício registrado nos cards (calorias ativas do Apple Watch já com desconto). É uma estimativa, não uma medição. <b>Balanço</b> = comi − gasto total: negativo = déficit. <b>Comi</b> vem das refeições registradas (estimativas por tabela TACO e rótulos). Dias sem treino registrado usam só o gasto basal (~2.190). O dia em andamento fica incompleto até a última refeição. A meta fixa de 2.000 kcal vale desde 30/11. Déficit acumulado em kg usa a aproximação de 7.700 kcal por kg de gordura — é só uma ordem de grandeza.</p>
+  <div id="bd-weeks" class="bd-w"></div>
+  <p style="color:var(--muted);font-size:11.5px;margin:6px 0 10px">Gasto = 2.190 (basal + dia a dia) + exercício · Saldo = comi − gasto (negativo = déficit) · Meta: 2.000 kcal.</p>
+  <div class="card" style="margin-top:6px"><div class="name" style="margin-bottom:2px">Comi × gasto total estimado por dia (kcal)</div><div class="chartbox" style="height:240px"><canvas id="bd-c1"></canvas></div></div>
 </div>
 
 <!-- ===================== ABA TREINO (Treino, Diário, Dashboard) ===================== -->
@@ -4303,25 +4305,73 @@ function exportarContexto(){
       kp.innerHTML=html;
     }
   }
-  // ---- dia a dia (cards empilhados) ----
-  var dv=document.getElementById('bd-days');
-  if(dv){
-    var h='';
-    desc.forEach(function(k){
-      var r=rows[k];
-      var meta=(r.eat!==null&&k>=META_FROM)?(META-r.eat>=0?fmt(META-r.eat)+' restantes':'+'+fmt(r.eat-META)+' acima'):'—';
-      var balC=r.bal===null?'—':'<b style="color:'+(r.bal<0?'var(--good)':'var(--bad,#ef4444)')+'">'+sgn(r.bal)+' kcal</b>';
-      var exC=r.hasEx&&r.ex?'~'+fmt(r.ex)+' kcal':(r.hasEx?'0 kcal':'sem treino');
-      h+='<div class="bd-day"><div class="bh"><span>'+lab(k)+'</span>'+(k===today?'<small>em andamento</small>':'')+'</div>'+
-        '<div class="bg">'+
-        '<div><span>Comi</span><b>'+(r.eat!==null?fmt(r.eat)+' kcal':'—')+'</b></div>'+
-        '<div><span>Exercício</span><b>'+exC+'</b></div>'+
-        '<div><span>Gasto total est.*</span><b>~'+fmt(r.tot)+' kcal'+(r.est?' (basal)':'')+'</b></div>'+
-        '<div><span>Balanço</span>'+balC+'</div>'+
-        '<div><span>Meta 2.000</span><b>'+meta+'</b></div>'+
-        '</div></div>';
+  // ---- macros por dia (do diário alimentar) ----
+  var MT={p:173,c:190,g:60,f:28};
+  function pn(v){return parseFloat(String(v).replace(',','.'));}
+  function grab(t,a,b){var m=t.match(a)||t.match(b);return m?pn(m[1]):null;}
+  if(food)food.querySelectorAll('details.daygroup').forEach(function(d){
+    var m=(d.id||'').match(/^dia-(\d{4}-\d\d-\d\d)$/);if(!m)return;
+    var s={p:0,c:0,g:0,f:0},cnt=0,ok=0;
+    d.querySelectorAll('.mtot').forEach(function(el){
+      var t=el.textContent.replace(/ /g,' ');var km=t.match(/([\d.]+)\s*kcal/);if(!km||!(num(km[1])>0))return;cnt++;
+      var p=grab(t,/(?:^|[\s·])P\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*prote/),
+          c=grab(t,/(?:^|[\s·])C\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*carbo/),
+          g=grab(t,/(?:^|[\s·])G\s+~?([\d,]+)\s*g/,/~?([\d,]+)\s*g\s*gordura/),
+          f=grab(t,/~?([\d,]+)\s*g\s*fibra/,/$^/);
+      if(p===null||c===null||g===null)return;
+      ok++;s.p+=p;s.c+=c;s.g+=g;if(f!==null)s.f+=f;
     });
-    dv.innerHTML=h;
+    if(ok){var r=row(m[1]);r.mac=s;r.macPart=ok<cnt;}
+  });
+  // ---- dia a dia: cards semanais (treino + dieta) ----
+  var dv=document.getElementById('bd-weeks');
+  function sh(t,n){t=String(t).replace(/\s+/g,' ').trim().split(/[;:(]/)[0].trim();return t.length>n?t.slice(0,n-1).trim()+'…':t;}
+  function mspan(t,c){return '<span class="m'+(c?' '+c:'')+'">'+t+'</span>';}
+  if(dv&&pane){
+    var weeks=[];
+    pane.querySelectorAll('.qcard').forEach(function(card){
+      var qh=card.querySelector('.qh');if(!qh)return;
+      var m=(qh.textContent||'').match(/^\s*(\d\d)\/(\d\d)\s*–\s*(\d\d\/\d\d)/);if(!m)return;
+      var mo=parseInt(m[2],10),st=new Date(mo<7?2027:2026,mo-1,parseInt(m[1],10));
+      var wk=qh.querySelector('.wk-km');
+      weeks.push({st:st,title:m[1]+'/'+m[2]+' – '+m[3],km:wk?wk.textContent.replace(/\s*·.*$/,'').trim():'',card:card});
+    });
+    weeks.sort(function(a,b){return b.st-a.st;});
+    var out='';
+    weeks.forEach(function(w){
+      var k0=key(w.st);if(k0<MIN_FROM)return;
+      var days='',acc=0,nd=0,isCur=false;
+      w.card.querySelectorAll('li.ex').forEach(function(li){
+        var nm=li.querySelector('.ex-name');var di=nm?DAYS.indexOf(nm.textContent.trim()):-1;if(di<0)return;
+        var dt=new Date(w.st.getTime());dt.setDate(dt.getDate()+di);var k=key(dt);var r=rows[k]||row(k);
+        var isT=(k===today);if(isT)isCur=true;
+        var done=li.classList.contains('done'),todo=li.classList.contains('todo');
+        var h='<li class="ex '+(done?'done':(todo?'todo':'miss'))+'"><span class="ex-name">'+DAYS[di]+' '+k.slice(8)+'/'+k.slice(5,7)+'</span>';
+        if(!done||!li.querySelector('.ex-det > .act:not(.kcl)'))h+='<span class="ex-sets">'+sh((li.querySelector('.ex-sets')||{}).textContent||'',46)+'</span>';
+        h+='<div class="ex-det">';
+        if(done)li.querySelectorAll('.ex-det > .act:not(.kcl)').forEach(function(a){h+=a.outerHTML;});
+        var kc=li.querySelector('.ex-det > .act.kcl');if(kc)h+=kc.outerHTML;
+        if(r.eat!==null){
+          var bal=r.eat-r.tot;
+          h+='<span class="act"><b>🍽️ Comi</b>'+mspan(fmt(r.eat)+' kcal');
+          if(r.mac){var M=r.mac;
+            h+=mspan('P '+Math.round(M.p)+'/'+MT.p,M.p>=MT.p*.95?'ok':'')+mspan('C '+Math.round(M.c)+'/'+MT.c,M.c<=MT.c*1.05?'':'bad')+mspan('G '+Math.round(M.g)+'/'+MT.g,M.g<=MT.g*1.05?'':'bad')+mspan('F '+Math.round(M.f)+'/'+MT.f,M.f>=MT.f*.95?'ok':'');
+          }
+          if(isT)h+=mspan(META-r.eat>=0?'faltam '+fmt(META-r.eat)+' p/ 2.000':'+'+fmt(r.eat-META)+' acima','');
+          else{h+=mspan('Saldo '+sgn(bal)+' kcal',bal<0?'ok':'bad');if(k>=META_FROM){acc+=bal;nd++;}}
+          h+='</span>';
+        }else if(done||k<=today){
+          h+='<span class="act"><b>🍽️ Comi</b>'+mspan('sem registro','')+'</span>';
+        }
+        days+=h+'</div></li>';
+      });
+      if(!days)return;
+      var sumTxt=(w.km?w.km+' · ':'')+(nd?'saldo '+sgn(acc)+' kcal ('+nd+(nd===1?' dia':' dias')+')':'');
+      var head='<div class="qh">'+w.title+'<span class="wk-km">'+sumTxt+'</span></div>';
+      if(isCur)out+='<div class="qcard">'+head+'<div class="qbody"><ul class="ex-list">'+days+'</ul></div></div>';
+      else out+='<details class="qcard"><summary class="qh" style="cursor:pointer">'+w.title+'<span class="wk-km">'+sumTxt+'</span></summary><div class="qbody"><ul class="ex-list">'+days+'</ul></div></details>';
+    });
+    dv.innerHTML=out;
   }
   // ---- gráfico ----
   var charts=[];

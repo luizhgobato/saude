@@ -8,7 +8,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,before
 setTimeout(()=>{const d=dom.window.document;
  console.log('errors:',errs);
  console.log('KPIS:');[...d.querySelectorAll('#bd-kpis .kbox')].forEach(k=>console.log(' ',k.textContent.replace(/\s+/g,' ').trim()));
- console.log('TABLE:');[...d.querySelectorAll('#bd-days .bd-day')].forEach(r=>console.log(' ',r.textContent.replace(/\s+/g,' ').trim()));
+ console.log('SEMANAS:');[...d.querySelectorAll('#bd-weeks li.ex')].forEach(r=>console.log(' ',r.textContent.replace(/\s+/g,' ').trim()));
  d.querySelector('.tab[data-tab="balanco"]').click();
  console.log('pane active after click:',d.getElementById('tab-balanco').classList.contains('active'));
  process.exit(0)},1500);
