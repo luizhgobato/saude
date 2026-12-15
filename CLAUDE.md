@@ -133,8 +133,8 @@ efervescência (comprimidos).
   perguntou como diminuir músculos do tronco em 13/12; ainda não decidiu).
 - **Semana 14–20/12** (meta 45 km; card "Semana atual" criado, 07–13/12 arquivada em "Semanas
   anteriores"): Seg 14/12 corrida 10,00 km (8'48"/km, 154 bpm — planejada fácil, mas 64 min
-  acima da Z2) + força 48 min. Plano: Ter tiros + B · Qua C · Qui limiar + A · Sex fácil 5 km + B ·
-  Sáb longão 16,5 km · Dom C. Padrão recorrente: corridas "fáceis" saindo da Z2.
+  acima da Z2) + Treino B 48 min (A e B trocados nesta semana). Ter 15/12 tiros 10/10 (9,24 km no
+  dia). Plano: Ter A · Qua C · Qui limiar + B · Sex fácil 5 km + A · Sáb longão 16,5 km · Dom C. Padrão recorrente: corridas "fáceis" saindo da Z2.
 - 13/12 fechou em ~2.323 kcal (muito doce à noite: wafer, Chocottone, M&M's).
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
   10/12 fechou em 1.917 kcal com ~925 kcal de exercício (déficit ~1.200/dia — maior que o
