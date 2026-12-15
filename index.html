@@ -138,6 +138,13 @@
   .kd.down{color:var(--good)} .kd.up{color:var(--good)} .kd.flat{color:var(--muted)}
   .kbox .goal{font-size:11px;color:#64748b;margin-top:4px}
   /* balanço do dia — cards empilhados (sem rolagem horizontal no celular) */
+  .sess-more{margin:2px 0 0;width:100%}
+  .sess-more summary{cursor:pointer;color:var(--muted);font-size:11px;list-style:none}
+  .sess-more summary::-webkit-details-marker{display:none}
+  .sess-more div{font-size:11.5px;color:var(--muted);line-height:1.5;padding:4px 0 2px}
+  .grp > .qbody{padding:8px}
+  .grp .daygroup{margin-bottom:8px}
+  @media print{#sess-cards{display:none !important}.sess-hidden{display:block !important}}
   .bd-w .qcard{margin-bottom:10px}
   .bd-w .m.ok{color:var(--good)}
   .bd-w .m.bad{color:var(--bad,#ef4444)}
@@ -2537,7 +2544,8 @@
   </div>
 
   <h2><span class="dot"></span>Sessões registradas</h2>
-  <div class="tablewrap">
+  <div id="sess-cards"></div>
+  <div class="tablewrap sess-hidden" style="display:none">
     <table>
       <tr><th>Data</th><th>Atividade</th><th>Duração</th><th>Distância</th><th>Cal. ativas — estimativa ajustada*</th><th>Ritmo médio</th><th>BPM médio</th><th>Esforço</th><th>Passos no dia</th></tr>
       <tr><td>09/09/2026 (qua)</td><td>Caminhada interna (esteira)</td><td>45:24</td><td>4,01 km</td><td>~190–210 kcal</td><td>11'19"/km</td><td>109 bpm</td><td>3/10 (Fácil)</td><td>não registrado</td></tr>
@@ -4099,7 +4107,7 @@ function exportarContexto(){
         if(!dur)return;
         var p=dur.split(':').map(Number),mins=p.length===3?p[0]*60+p[1]+p[2]/60:p[0]+p[1]/60;
         var bpmS=ms.filter(function(t){return /bpm/.test(t);})[0];
-        var bpm=bpmS?parseInt(bpmS,10):null;
+        var bm=bpmS?bpmS.match(/(\d+)\s*bpm/):null;var bpm=bm?parseInt(bm[1],10):null;
         if(RUN.test(label)){
           var km=ms.filter(function(t){return /\d\s*km$/.test(t)&&t.indexOf('/km')<0;})[0];
           if(!km)return;
@@ -4575,6 +4583,111 @@ function exportarContexto(){
   document.querySelectorAll('.tab,.subtab').forEach(function(t){
     t.addEventListener('click',function(){setTimeout(function(){charts.forEach(function(c){try{c.resize();}catch(e){}});},60);});
   });
+})();
+</script>
+<script>
+// 15/12/2026: Diário alimentar agrupado por mês e semana (dia mais recente no topo) + Sessões de treino em cards
+(function(){
+  var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  function p2(n){return ('0'+n).slice(-2);}
+  function key(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+  function fmt(v){return Math.round(v).toLocaleString('pt-BR');}
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+  var today=key(new Date());
+  function mkDet(cls,open,head,sub,body){
+    var d=document.createElement('details');d.className='qcard'+(cls?' '+cls:'');if(open)d.open=true;
+    d.innerHTML='<summary class="qh" style="cursor:pointer">'+head+'<span class="wk-km">'+sub+'</span></summary><div class="qbody"></div>';
+    return d;
+  }
+  // ---------- Diário alimentar ----------
+  var food=document.getElementById('refeicoes-registradas');
+  if(food){
+    var groups=[].slice.call(food.querySelectorAll('details.daygroup')).map(function(d){
+      var m=(d.id||'').match(/^dia-(\d{4})-(\d\d)-(\d\d)$/);if(!m)return null;
+      var t=(d.querySelector('summary')||{textContent:''}).textContent.match(/Total:\s*~?([\d.]+)/);
+      return {el:d,k:m[1]+'-'+m[2]+'-'+m[3],dt:new Date(+m[1],+m[2]-1,+m[3]),tot:t?parseInt(t[1].replace(/\./g,''),10):null};
+    }).filter(Boolean).sort(function(a,b){return a.k<b.k?1:-1;});
+    if(groups.length){
+      var months={},mOrder=[];
+      groups.forEach(function(g){
+        var mk=g.k.slice(0,7);if(!months[mk]){months[mk]={days:[],weeks:{},wOrder:[]};mOrder.push(mk);}
+        var M=months[mk];M.days.push(g);
+        var mon=mondayOf(g.dt),wk=key(mon);
+        if(!M.weeks[wk]){M.weeks[wk]={mon:mon,days:[]};M.wOrder.push(wk);}
+        M.weeks[wk].days.push(g);
+      });
+      function avg(list){var c=list.filter(function(g){return g.tot!==null&&g.k!==today;});
+        return c.length?'média '+fmt(c.reduce(function(s,g){return s+g.tot;},0)/c.length)+' kcal/dia · '+c.length+(c.length===1?' dia':' dias'):'';}
+      var frag=document.createDocumentFragment();
+      mOrder.forEach(function(mk){
+        var M=months[mk],md=mkDet('grp',mk===today.slice(0,7),MES[parseInt(mk.slice(5),10)-1]+' '+mk.slice(0,4),avg(M.days));
+        var mb=md.querySelector('.qbody');
+        M.wOrder.forEach(function(wk){
+          var W=M.weeks[wk],end=new Date(W.mon.getTime());end.setDate(end.getDate()+6);
+          var has=W.days.some(function(g){return g.k===today;});
+          var wd=mkDet('grp',has,p2(W.mon.getDate())+'/'+p2(W.mon.getMonth()+1)+' – '+p2(end.getDate())+'/'+p2(end.getMonth()+1),avg(W.days));
+          var wb=wd.querySelector('.qbody');
+          W.days.forEach(function(g){wb.appendChild(g.el);});
+          mb.appendChild(wd);
+        });
+        frag.appendChild(md);
+      });
+      // marcador de fim e novos grupos: tudo que sobrar fica ao final
+      food.appendChild(frag);
+      var top=groups[0].el;top.open=true;
+    }
+  }
+  // ---------- Sessões de treino em cards ----------
+  var host=document.getElementById('sess-cards');
+  var tb=host&&host.nextElementSibling&&host.nextElementSibling.querySelector('table');
+  if(tb){
+    var days={},order=[];
+    [].slice.call(tb.querySelectorAll('tr')).forEach(function(tr){
+      var td=tr.querySelectorAll('td');if(td.length<8)return;
+      var m=td[0].textContent.match(/(\d\d)\/(\d\d)\/(\d{4})/);if(!m)return;
+      var k=m[3]+'-'+m[2]+'-'+m[1];
+      if(!days[k]){days[k]={k:k,rows:[],steps:null};order.push(k);}
+      var D=days[k];
+      if(td.length>=9){var st=td[8].textContent.trim();if(st&&!/^n[ãa]o registrado/i.test(st)&&st!=='—')D.steps=st;}
+      D.rows.push([0,1,2,3,4,5,6,7].map(function(i){return td[i].textContent.replace(/\s+/g,' ').trim();}));
+    });
+    function sp(t){
+      var m=t.match(/^(.*?)\s*\(([^)]*)\)(.*)$/);if(!m)return [t,''];
+      if(m[2].length<=24&&!/^\d/.test(m[2]))return [m[1]+' ('+m[2]+')',m[3].trim()];
+      return [m[1],t.slice(m[1].length).trim()];
+    }
+    function ok(v){return v&&v!=='—'&&!/^n[ãa]o registrado/i.test(v);}
+    order.sort().reverse();
+    var byM={},mo=[];
+    order.forEach(function(k){var mk=k.slice(0,7);if(!byM[mk]){byM[mk]=[];mo.push(mk);}byM[mk].push(k);});
+    mo.forEach(function(mk){
+      var ks=byM[mk],n=0,li='';
+      ks.forEach(function(k){
+        var D=days[k],dt=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)),acts='',any=false;
+        D.rows.forEach(function(r){
+          var pr=sp(r[1]);
+          if(/^—/.test(pr[0])){acts+='<span class="act no">'+pr[0].replace(/^—\s*/,'— ')+'</span>';return;}
+          any=true;n++;
+          var c='<span class="act"><b>✅ '+pr[0]+'</b>';
+          if(ok(r[2]))c+='<span class="m">'+r[2]+'</span>';
+          if(ok(r[3]))c+='<span class="m">'+r[3]+'</span>';
+          if(ok(r[5]))c+='<span class="m">'+r[5]+'</span>';
+          if(ok(r[6]))c+='<span class="m">'+r[6]+'</span>';
+          if(ok(r[4]))c+='<span class="m">🔥 '+r[4]+'</span>';
+          if(ok(r[7]))c+='<span class="m">'+r[7]+'</span>';
+          c+='</span>';
+          if(pr[1])c+='<details class="sess-more"><summary>detalhes</summary><div>'+pr[1]+'</div></details>';
+          acts+=c;
+        });
+        if(D.steps)acts+='<span class="act"><b>👣 Passos</b><span class="m">'+D.steps+'</span></span>';
+        li+='<li class="ex '+(any?'done':'miss')+'"><span class="ex-name">'+WD[dt.getDay()]+' '+p2(dt.getDate())+'/'+p2(dt.getMonth()+1)+'</span><div class="ex-det">'+acts+'</div></li>';
+      });
+      var d=mkDet('grp',mk===today.slice(0,7)||mk===mo[0],MES[parseInt(mk.slice(5),10)-1]+' '+mk.slice(0,4),n+' sessões');
+      d.querySelector('.qbody').innerHTML='<ul class="ex-list">'+li+'</ul>';
+      host.appendChild(d);
+    });
+  }
 })();
 </script>
 </body>
