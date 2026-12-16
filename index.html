@@ -4312,27 +4312,42 @@ function exportarContexto(){
     r.bal=(r.eat!==null)?r.eat-r.tot:null;
   });
   var desc=list.slice().reverse();
-  // ---- KPIs (dia mais recente com refeições) ----
+  // ---- KPIs (semana atual) ----
   var kp=document.getElementById('bd-kpis');
   function kb(l,v,d,g,cls){return '<div class="kbox"><div class="kl">'+l+'</div><div class="kv"'+(cls?' style="color:'+cls+'"':'')+'>'+v+'</div>'+(d?'<div class="kd flat">'+d+'</div>':'')+(g?'<div class="goal">'+g+'</div>':'')+'</div>';}
-  var cur=null;for(var i=list.length-1;i>=0;i--){if(rows[list[i]].eat!==null){cur=rows[list[i]];break;}}
-  if(kp){
-    if(!cur){kp.innerHTML=kb('Balanço','sem registros','','');}
-    else{
-      var isToday=cur.k===today;
-      var title=lab(cur.k)+(isToday?' · hoje (em andamento)':'');
-      var rest=cur.k>=META_FROM?META-cur.eat:null;
-      var html=
-        kb('Comi',fmt(cur.eat)+' kcal','',title)+
-        kb('Exercício',cur.hasEx&&cur.ex?'~'+fmt(cur.ex)+' kcal':(cur.hasEx?'0 kcal':'sem treino'),'','calorias ativas (descontadas)')+
-        kb('Gasto total est.','~'+fmt(cur.tot)+' kcal','',cur.est?'só gasto basal (sem treino registrado)':'basal + dia a dia + exercício')+
-        kb('Balanço',sgn(cur.bal)+' kcal',cur.bal<0?'déficit':'superávit',isToday?'parcial — dia não fechou':'',cur.bal<0?'var(--good)':'var(--bad,#ef4444)');
-      if(rest!==null)html+=kb('Meta 2.000',rest>=0?fmt(rest)+' kcal':'+'+fmt(-rest)+' kcal',rest>=0?'ainda disponível':'acima da meta','');
-      var acc=0,n=0;
-      list.forEach(function(k){var r=rows[k];if(r.eat!==null&&k>=META_FROM&&k!==today){acc+=r.bal;n++;}});
-      if(n)html+=kb('Acumulado ('+n+(n===1?' dia fechado':' dias fechados')+')',sgn(acc)+' kcal',acc<0?'≈ −'+(Math.abs(acc)/7700).toFixed(2).replace('.',',')+' kg de gordura':'≈ +'+(acc/7700).toFixed(2).replace('.',',')+' kg','desde 30/11 · ordem de grandeza');
-      kp.innerHTML=html;
+  function wkStats(mon){
+    var o={nd:0,eat:0,tot:0,ex:0,bal:0,exAll:0};
+    for(var i=0;i<7;i++){
+      var d=new Date(mon.getTime());d.setDate(d.getDate()+i);var k=key(d);var r=rows[k];if(!r)continue;
+      var tot=(r.tot!==null&&r.tot!==undefined)?r.tot:BASE+(r.ex||0);
+      if(k<=today)o.exAll+=(r.ex||0);
+      if(r.eat!==null&&k<today){o.nd++;o.eat+=r.eat;o.tot+=tot;o.ex+=(r.ex||0);o.bal+=r.eat-tot;}
     }
+    return o;
+  }
+  if(kp){
+    var td=new Date();td=new Date(td.getFullYear(),td.getMonth(),td.getDate());
+    var mon=new Date(td.getTime());mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+    var sun=new Date(mon.getTime());sun.setDate(sun.getDate()+6);
+    var pmon=new Date(mon.getTime());pmon.setDate(pmon.getDate()-7);
+    var W=wkStats(mon),P=wkStats(pmon);
+    function dm(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
+    var rng=dm(mon)+' – '+dm(sun);
+    var T=rows[today]||null;
+    var html='';
+    if(W.nd){
+      html+=kb('Saldo da semana',sgn(W.bal)+' kcal',rng+' · '+W.nd+(W.nd===1?' dia fechado':' dias fechados'),P.nd?'semana anterior: '+sgn(P.bal)+' kcal':'',W.bal<0?'var(--good)':'var(--bad,#ef4444)')+
+        kb('Comi (média/dia)',fmt(W.eat/W.nd)+' kcal','','meta 2.000')+
+        kb('Gasto (média/dia)','~'+fmt(W.tot/W.nd)+' kcal','','basal + exercício');
+    }else{
+      html+=kb('Saldo da semana','—',rng,'ainda sem dia fechado');
+    }
+    html+=kb('Exercício (semana)','~'+fmt(W.exAll)+' kcal','','até hoje · calorias ativas descontadas');
+    if(T&&T.eat!==null){var rest=META-T.eat;html+=kb('Hoje (em andamento)',fmt(T.eat)+' kcal',rest>=0?'faltam '+fmt(rest)+' p/ 2.000':'+'+fmt(-rest)+' acima da meta','');}
+    var acc=0,n=0;
+    list.forEach(function(k){var r=rows[k];if(r.eat!==null&&k>=META_FROM&&k!==today){acc+=r.bal;n++;}});
+    if(n)html+=kb('Acumulado ('+n+(n===1?' dia fechado':' dias fechados')+')',sgn(acc)+' kcal',acc<0?'≈ −'+(Math.abs(acc)/7700).toFixed(2).replace('.',',')+' kg de gordura':'≈ +'+(acc/7700).toFixed(2).replace('.',',')+' kg','desde 30/11 · ordem de grandeza');
+    kp.innerHTML=html;
   }
   // ---- macros por dia (do diário alimentar) ----
   var MT={p:173,c:190,g:60,f:28};
