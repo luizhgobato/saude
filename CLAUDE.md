@@ -136,6 +136,11 @@ efervescência (comprimidos).
   anteriores"): Seg 14/12 corrida 10,00 km (8'48"/km, 154 bpm — planejada fácil, mas 64 min
   acima da Z2) + Treino B 48 min (A e B trocados nesta semana). Ter 15/12 tiros 10/10 (9,24 km no
   dia; sem musculação — A não feito). Qua 16/12 Treino C 49 min (assumido). Plano: · Qui limiar + B · Sex fácil 5 km + A · Sáb longão 16,5 km · Dom C. Padrão recorrente: corridas "fáceis" saindo da Z2.
+- **Semana 21–27/12** (meta 50 km; 14–20/12 arquivada com Qui–Sáb sem registro e bike 15,36 km no Dom 20/12):
+  Seg 21/12 corrida "fácil" 7,88 km a 9'03"/km com 166 bpm e 40 min em Z5 (27°C, sol) + Treino A 43 min.
+  Plano: Ter tiros + B · Qua C · Qui limiar + A · Sex fácil 8 km + B · Sáb longão 16,5 · Dom C.
+  Em 17/12 ele pediu treino de força de manutenção (A e B com 2 séries, longe da falha) e perna (C) para
+  crescer (3 séries, 1–2 RIR) — só no chat, sem mudar o HTML.
 - 13/12 fechou em ~2.323 kcal (muito doce à noite: wafer, Chocottone, M&M's).
 - Dias fechados: acumulado −9.965 kcal em 10 dias (≈ −1,29 kg, só ordem de grandeza).
   10/12 fechou em 1.917 kcal com ~925 kcal de exercício (déficit ~1.200/dia — maior que o
