@@ -92,7 +92,7 @@ efervescência (comprimidos).
   `</details>` do grupo. Saldo = 2.000 − Total. Atualizar o `summary` a cada refeição.
 - **Peso** (aba Balanço, `#ps-kpis`/`#ps-c1`): array `PESOS` no último `<script>` —
   acrescentar `['AAAA-MM-DD', kg, 'balança']` a cada pesagem que ele mandar (média de 7 dias
-  e gráfico são automáticos). Meta 85 kg (`META_PESO`).
+  e gráfico são automáticos). Meta 78 kg com 14% de gordura (`META_PESO`; definida em 29/12/2026).
 - **Pendências** (aba Balanço, card "📌 Próximos passos e pendências"): lista estática;
   atualizar quando algo for resolvido ou surgir data nova.
 - **Metas de volume** (`#lg-teto` + `#vol-meta` no card "📈 Metas de volume semanal"): teto do
